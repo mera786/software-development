@@ -4,3 +4,57 @@ Note:-
 -> High-level : High-level languages use syntax that is easier for humans to read and write, like English-like keywords (if, for, class, etc.).
                 Example: System.out.println("Hello"); is readable to humans, whereas machine code (10101010...) is not.
 -> platform-independent : Java programs are platform-independent because the bytecode runs on any OS via JVM, so you don’t have to rewrite code for different systems.
+
+2. History of Java ?
+- Father of Java: James Gosling.
+- Developed by: Sun Microsystems.
+- Originally named: Oak.
+- Introduced: 1995.
+- First official release: JDK 1.0 (1996).
+- Current owner: Oracle Corporation.
+
+3. Features of Java ?
+     -> Object-Oriented – Based on classes and objects for modularity.
+     -> Platform-Independent – Write once, run anywhere using JVM.
+     -> Robust – Strong memory management and error handling.
+     -> Portable – Can run across devices and OS without changes.
+     -> High Performance – Uses JIT compiler for faster execution.
+     -> Multithreaded – Supports multiple threads for concurrent tasks.
+
+4. Advantages and disadvantages of Java ?
+| No. | Advantages                  | Description                                                                              |
+| --- | --------------------------- | ---------------------------------------------------------------------------------------- |
+| 1   | Platform Independent        | Java code can run on different operating systems using JVM.                              |
+| 2   | Object-Oriented             | Java follows OOP concepts like Inheritance, Polymorphism, Encapsulation and Abstraction. |
+| 3   | Secure                      | Java provides security features to protect applications.                                 |
+| 4   | Robust                      | Java provides exception handling and memory management.                                  |
+| 5   | Multithreading              | Java supports running multiple tasks at the same time.                                   |
+| 6   | Automatic Memory Management | JVM automatically manages memory using Garbage Collection.                               |
+| 7   | High Performance            | JIT compiler improves execution performance.                                             |
+| 8   | Distributed                 | Java supports developing distributed applications.                                       |
+
+| No. | Disadvantages               | Description                                                               |
+| --- | --------------------------- | ------------------------------------------------------------------------- |
+| 1   | Slower than C/C++           | Java can be slower than native languages in some applications.            |
+| 2   | High Memory Usage           | Java applications may consume more memory because of JVM.                 |
+| 3   | No Direct Hardware Access   | Java does not provide direct access to hardware like C/C++.               |
+| 4   | Verbose Code                | Java sometimes requires more lines of code to perform simple tasks.       |
+| 5   | Garbage Collection Overhead | Garbage Collection can sometimes affect application performance.          |
+| 6   | Startup Time                | Java applications may take time to start because JVM needs to initialize. |
+
+5. Platform independent vs platform dependent?
+| Platform Independent                                 | Platform Dependent                                               |
+| ---------------------------------------------------- | ---------------------------------------------------------------- |
+| Runs on different operating systems.                 | Runs on a specific operating system or platform.                 |
+| No need to rewrite the code for different platforms. | May require changes or recompilation for different platforms.    |
+| Java is platform independent.                        | C and C++ compiled executables are generally platform dependent. |
+| Uses JVM to achieve platform independence.           | Depends on platform-specific executables and compilers.          |
+
+6. Java editions (SE, EE, ME) ?
+      Note: editions = something designed for a specific purpose.
+Java has three main editions:
+| Java Edition | Full Form               | Description                                                                                     | Used For                                        |
+| ------------ | ----------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Java SE      | Java Standard Edition   | Provides core Java features like OOP, Collections, Multithreading, JDBC, etc.                   | Desktop applications and core Java development. |
+| Java EE      | Java Enterprise Edition | Provides features to develop large-scale, enterprise-level applications.                        | Web applications and enterprise applications.   |
+| Java ME      | Java Micro Edition      | Provides features to develop applications for devices with limited memory and processing power. | Embedded systems and small devices.             |
