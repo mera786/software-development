@@ -1,0 +1,109 @@
+Q1. What is a Class?
+A class is like a blueprint or template used to create objects.
+⚡ Think of a class as a design that describes:
+                   - what things (variables/properties/) an object will have
+                   - what actions (methods/functions) an object can do
+Example (Real Life)
+Class → Car
+       - Properties → color, model, price
+       - Actions → start(), stop(), accelerate()
+A class does not represent a real car… it is only the design for making cars.
+
+Note:-
+- Variable :
+       - A variable is a memory location that stores a value.
+       - here  age = variable, 25=value
+       - Always means memory storage.
+- Property/Field :
+       - A property belongs to an object (class field).
+       - example:  class A { String name; int age ; }
+       - Belongs to an object and used in oops concept
+- Attribute :
+       - Mostly metadata / annotation parameter / JPA/Hibernate field name
+       - example : @column ( name="student_name").
+
+
+Q2. What is an Object?
+An object is the real thing created from a class.
+⚡ Think of an object as the actual car built using the blueprint.
+Example:
+From the Car class, you can create objects N numbers time there is no restriction:
+     - Car c1 = Red Maruti
+     - Car c2 = Blue Honda
+Each object has:
+     - its own data (color, model)
+     - and can perform actions (start(), stop())
+
+
+3. Object Creation ?
+       - In Java, objects are commonly created using the new keyword.
+       - Steps involved:
+                    1. Declare a reference variable: Student s1
+                    2. Create an object: new Student()
+                    3. Assign the object's reference to s1.
+                    4. Access object members using the dot (.) operator.
+
+
+4. Object Reference ?
+         - An Object Reference is a reference value that allows us to access an object.
+         - Example :
+                  Student s1 = new Student();
+                  Student s2 = s1;
+           Note:
+             - s1 → Reference variable pointing to the Student object.
+             - s2 → Another reference variable pointing to the same object.
+             - Both references access the same object.
+
+
+5. State and Behaviour ?
+        - Every object mainly has two important characteristics:
+            A. State :
+                  - State represents the data or properties of an object. 
+                  - It is maintained through instance variables.
+            B. Behaviour :
+                  - Behaviour represents the actions an object can perform. 
+                  - It is defined through methods.
+         Example:
+                     class Car {
+                         // State
+                         String color = "Black";
+                         int speed = 100;
+                         // Behaviour
+                         void drive() {
+                             System.out.println("Car is driving");
+                         }
+                         void stop() {
+                             System.out.println("Car is stopped");
+                         }
+                     }
+
+6. Anonymous Objects ?
+          - An Anonymous Object is an object created without storing its reference in a reference variable.
+           Example:
+                    class Student {
+                        void study() {
+                            System.out.println("Student is studying");
+                        }
+                    }
+                    public class Main {
+                        public static void main(String[] args) {
+                            new Student().study();
+                        }
+                    }
+                        - new Student() creates an object.
+                        - No reference variable is declared.
+                        - The method is called directly using the object.
+          Important points:
+                  - Anonymous objects are generally used when an object is needed only once.
+                  - They cannot be reused through a named reference.
+                  - They become eligible for garbage collection when no references to them remain.
+
+
+7. Difference between sub class and non-sub class?
+SUB CLASS: 
+ - A sub-class has an inheritance relationship with its super class.  
+ - A class which is derived from another class is called sub-class. 
+NON-SUB CLASS: 
+ - A non-sub class does not have inheritance relationship. 
+ - Without inheritance when we access one class member in another class called non-sub class.
+

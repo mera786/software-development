@@ -1,0 +1,89 @@
+1. How many types of variables in java ?
+variables are categorized mainly into three types :
+ a. Local Variables
+ b. Instance Variables (Non-Static Variables)
+ c. Static Variables (Class Variables)
+
+2. Difference between Static vs non-static variable ?
+Static variable: 
+- Static variables are also called class variable and belong to class. 
+- Static variables declare outside of method but inside of class using static keyword. 
+- Static variable can be access directly with class name , object creation not mandatory. 
+- Static variable has global access directly with class name. 
+- Not mandatory to initialize. 
+Non-static variable: 
+- Non-static variables are also called instance variable and belong to object. 
+- Non-Static variables declare outside of method but inside of class without using static keyword. 
+- To access non-static variable object creation mandatory. 
+- Non-static doesn’t have global access, after creation object can be accessed. 
+- Not mandatory to initialize.
+
+3. Difference between static vs local variable ?
+Static variable: 
+- Static variables are also called class variable and belong to class. 
+- Static variables declare outside of method but inside of class using static keyword. 
+- Static variable can be access directly with class name , object creation not mandatory. 
+- Static variable has global access directly with class name. 
+- Not mandatory to initialize. 
+Local variable: 
+- Local variables are belong to Method/ block-level. 
+- Local variables are declare inside method and should be used only within the method. 
+- Local variables can be accessed directly without object reference or class name. 
+- mandatory to initialize.
+
+4. Q16. Explain Reference variable ?
+Reference Variable is also a term in Java, but it is not considered a fourth category in this classification.
+- reference variable can store either null value or object address. 
+- Data type of reference variable is class name. 
+- Reference variable can be treaded as : static ,non-static and local.
+
+5. Explain Final Variables ?
+- A variable declared using the final keyword.
+- Its value can be assigned only once.
+- Once initialized, its value cannot be reassigned.  
+
+6. Can we use a static variable in a non-static method?
+ yes
+
+7. Can we use a non-static variable in a static method?
+Non-static variables belong to objects. Without an object, a static method cannot directly access instance variables. give compile time error.
+
+8. Variable Declaration and Initialization
+     Declaration: 
+            Creating a variable by specifying its data type and name.
+     Initialization: 
+            Assigning the first value to a variable.
+Example:
+      int age;       // Declaration
+      age = 25;      // Initialization
+      int salary = 50000; // Declaration + Initialization
+
+9.Explain Scope and Lifetime 
+Lifetime means the duration for which a variable exists in memory during program execution.?
+      Scope: 
+          Defines where a variable can be accessed in the program.
+      Lifetime: 
+          Defines how long a variable exists during program execution.
+| Variable | Scope                           | Lifetime                             |
+| :------- | :------------------------------ | :----------------------------------- |
+| Local    | Inside its declared block       | Until block execution ends           |
+| Instance | Depends on object accessibility | As long as the object exists         |
+| Static   | Class-level accessibility       | Normally until the class is unloaded |
+
+
+10. What are Default Values ?
+        - Default value is the pre-assigned value,It we don’t store any value of a instance and static variables then depending on it’s data type, automatically some 
+          value store by compiler, called default value.
+        - Local variables do not receive default values.
+| Data Type       | Default Value |
+| :-------------- | :------------ |
+| byte            | 0             |
+| short           | 0             |
+| int             | 0             |
+| long            | 0L            |
+| float           | 0.0f          |
+| double          | 0.0d          |
+| char            | '\u0000'      |
+| boolean         | false         |
+| Reference types | null          |
+

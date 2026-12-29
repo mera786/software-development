@@ -1,0 +1,138 @@
+1. What are Java Data Types ?
+- A Data Type specifies what type of value a variable can store, such as numbers, decimal values, characters, or true/false.
+- Java has two main categories of data types:
+       1. Primitive Data Types
+       2. Non-Primitive Data Types
+
+
+2. Explain Difference Between Primitive vs Non-Primitive Data Types ?
+Primitive :
+- They store simple values directly in memory (stack memory usually).
+- Number of types: 8    byte, short, int, long, float, double, char, boolean
+- can't assign null
+         A. Integer Data Types :
+                  - Used to store whole numbers (without decimal values).
+                          | Data Type | Size    | Default Value | Example                     |
+                          | :-------- | :------ | :------------ | :-------------------------- |
+                          | byte      | 1 byte  | 0             | byte age = 25;              |
+                          | short     | 2 bytes | 0             | short num = 1000;           |
+                          | int       | 4 bytes | 0             | int salary = 50000;         |
+                          | long      | 8 bytes | 0L            | long population = 9000000L; |
+                 Important:
+                      - int is commonly used for whole numbers.
+                      - long is used for larger whole numbers.
+                      - Use L at the end of a long literal when needed.
+         B. Floating-Point Data Types
+                  - Used to store decimal numbers.
+                          | Data Type | Size    | Default Value | Example                   |
+                          | :-------- | :------ | :------------ | :------------------------ |
+                          | float     | 4 bytes | 0.0f          | float price = 10.5f;      |
+                          | double    | 8 bytes | 0.0d          | double salary = 45000.75; |
+                 Important:
+                      - float provides approximately 6–7 decimal digits of precision.
+                      - double provides approximately 15–16 decimal digits of precision.
+                      - double is the default type for decimal literals.
+                      - Use f or F for float literals.
+         C. Character Data Type
+                  - Used to store a single character.
+                          | Data Type | Size    | Default Value | Example           |
+                          | :-------- | :------ | :------------ | :---------------- |
+                          | char      | 2 bytes | '\u0000'      | char grade = 'A'; |
+                 Important:
+                      - Uses single quotes (' ').
+                      - Supports Unicode characters.
+         D. Boolean Data Type
+                  - Used to store only two values: true or false.
+                          | Data Type | Size          | Default Value | Example                    |
+                          | :-------- | :------------ | :------------ | :------------------------- |
+                          | boolean   | JVM-dependent | false         | boolean isActive = true;   |
+                 Note: Java does not specify a fixed memory size for boolean.
+
+Non-Primitive Data Types :
+- They store references (addresses) to objects, not the actual data in heap memory (actual object) + reference in stack.
+- eg : String, Arrays, Classes, Interfaces, Enums, Objects you create (custom objects)
+- can be assign to null to indicate no object reference.
+
+
+3. What is type casting?
+        - Converting one data type into another is called type casting.
+        - Type casting is applicable to both Primitive and Non-Primitive data types, but the rules are different.
+     1. Primitive Type Casting
+              - Converts one primitive data type into another.
+              - Java supports two main types of casting:
+                       1. Widening Casting
+                       2. Narrowing Casting
+              A. Widening Casting (Implicit Casting)
+                        - Converting a smaller data type into a larger compatible data type.
+                        - Done automatically by Java.
+                        - Generally no data loss occurs.
+                     Example :
+                           int num = 100;
+                           double result = num;
+                           System.out.println(result); // 100.0
+                     Widening order:
+                                byte → short → int → long → float → double
+                                                    ↑
+                                                   char
+                     Note: char can widen to int, long, float, or double, but not to short or byte.
+              B. Narrowing Casting (Explicit Casting)
+                        - Converting a larger data type into a smaller data type.
+                        - Must be done manually using casting syntax.
+                        - May cause data loss or precision loss.
+                     Example:
+                           double num = 100.75;
+                           int result = (int) num;
+                           System.out.println(result); // 100
+     2. Non-Primitive Type Casting (Reference Casting)
+              - Converts a reference of one class type into another compatible class type.
+              - It has two types:
+                       1. Upcasting
+                       2. Downcasting
+              A. Upcasting
+                        - Converting a child class reference into a parent class reference.
+                        - Done automatically.
+                        - Also called widening reference conversion.
+                     Example :
+                           class Animal { }
+                           class Dog extends Animal { }
+                           Animal animal = new Dog(); // Upcasting
+              B. Downcasting
+                        - Converting a parent class reference back into a child class reference.
+                        - Requires explicit casting.
+                        - Can cause ClassCastException if the actual object is not compatible.
+                     Example :
+                          Animal animal = new Dog();
+                          Dog dog = (Dog) animal; // Downcasting
+
+4. What is Type Promotion ?
+       - Type Promotion means Java automatically converts smaller data types into larger data types while evaluating an expression.
+         Example :
+              byte a = 10;
+              byte b = 20;
+              int result = a + b;
+              System.out.println(result); // 30
+       - Important Type Promotion Rules
+                | Data Type | Promoted To |
+                | :-------- | :---------- |
+                | byte      | int         |
+                | short     | int         |
+                | char      | int         |
+                | int       | int         |
+                | long      | long        |
+                | float     | float       |
+                | double    | double      |
+
+5. What happens when int and double are added?
+the smaller type (int) is promoted to the larger type (double), and the result takes the larger type.
+
+
+6. Can we add char + int? What is the result?
+char in Java is internally stored as an integer (Unicode value).When a char is used in arithmetic with an int, the char is promoted to int automatically.
+The result is always an int.
+
+7. Can you cast Object obj = "Hello" to Integer? 
+Answer: ClassCastException
+
+
+
+

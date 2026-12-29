@@ -1,0 +1,142 @@
+Q1. What is a Constructor? and What it does ?
+ Constuctor :
+ - A Constructor is a special member of a class used to initialize an object when it is created.
+ - Name: Must be same as the class name.
+ - No return type (not even void).
+ - Runs automatically when you create an object using new.
+ - Constructors cannot be inherited or overridden.
+What it does :
+- Its main job is to initialize objects when they are created.
+
+
+Q2. What are the types of Constructor ?
+DEFAULT/ NON-PARAMETERIZED: 
+- It is automatically created by the compiler only when no constructor is explicitly declared.
+- Instance variables receive their default values (0, null, etc.).
+                     or
+  Non-parameterized : A No-Argument Constructor is a constructor explicitly written by the programmer without any parameters.
+PARAMETRIZED : 
+- A Parameterized Constructor is a constructor that accepts parameters to initialize an object's variables with specific values.
+
+
+Q3. Explain Constructor Overloading ?
+- Definition: When a class has multiple constructors with different parameters.
+- Key: Same class, same constructor name, different parameter list.
+- Purpose: To initialize objects in different ways.
+Important :
+      Constructor overloading is an example of compile-time polymorphism.
+
+
+Q4. What is constructor chaining ?
+When one constructor calls another constructor To reuse constructor code and avoid duplication. Two Types of Constructor Chaining :
+- Within the same class: Use this()
+- From parent class: Use super()
+Note:- First statement in constructor must be this() or super() if used with some other statement but cannot use both in the same constructor. otherwise give compile time error. 
+
+
+5. What is Private Constructor ?
+         - A Private Constructor is a constructor declared using the private access modifier.
+         - Why do we use private constructors?
+                             - To restrict object creation.
+                             - To implement the Singleton Design Pattern.
+                             - To create utility classes.
+                             - To control object creation inside the class.
+
+Q6. Can Constructor Inherited/override ?
+Constructor is not inherited, so subclass cannot override superclass constructor.
+
+Q7. Does Constructor return any value ?
+No, Permanently void, if you apply void then it becomes method.
+
+
+Q8. Why Do We Create a Default Constructor?
+- If we just need to create an object without passing values.
+- Sometimes, we want to set initial values when an object is created.  eg - :  class Student {
+                                                                                   String name;
+                                                                                       int age;
+                                                                                     Student() {
+                                                                                         name = "Unknown";
+                                                                                           age = 0;
+                                                                                         }}
+
+
+Q9. Difference between Constructor and Methods ?
+| Feature         | Constructor                          | Method                                      |
+| --------------- | ------------------------------------ | ------------------------------------------- |
+| **Purpose**     | Initializes an object                | Performs a task or behavior                 |
+| **Name**        | Must be **same as class name**       | Can have **any name**                       |
+| **Return type** | **No return type** (not even void)   | Must have a return type (void or data type) |
+| **Called**      | Automatically when object is created | Explicitly called using object or class     |
+| **Inheritance** | Not inherited, cannot be overridden  | Inherited, can be overridden                |
+| **Overloading** | Allowed (constructor overloading)    | Allowed (method overloading)                |
+| **Example**     | `Car c = new Car("Red");`            | `c.drive();`                                |
+
+
+Q10. if constructor and setter do the same work then why constructor or setter ?
+👉 Both constructor and setter can assign values to fields of a class.
+| Feature          | Constructor                                 | Setter                                                      |
+| ---------------- | ------------------------------------------- | ----------------------------------------------------------- |
+| **When called**  | At object creation                          | Any time after object creation                              |
+| **Purpose**      | Mandatory initialization                    | Modify/update values                                        |
+| **Reusability**  | Cannot be reused once object is created     | Can be called multiple times                                |
+| **Overloading**  | Can be overloaded                           | Can also be overloaded (method)                             |
+| **Immutability** | Helps create immutable objects (no setters) | Used in mutable objects                                     |
+| **Frameworks**   | Some frameworks prefer default constructor  | Frameworks like Spring use setters for dependency injection |
+
+
+
+
+
+Note:- 
+a. Default constructor:- isme phle se jo class ki attribute hoti hai usko intialize krte hai taki user agr kuch na pasand kre to hum usko apne mrji se whi dikhaye jo apna rule hai
+or ye bina kisi argumenet ka object ke liye hota hai 
+b. Parametrized constructor :-  isme user apna object bnate time argument deta hai uske according hum apne class ke attribute ko set krte hai .
+c. CopyConstructor :- Copy constructor ek aisa constructor hota hai jo same class ke ek object ki values ko dusre object me copy karta hai.
+
+
+Deep Copy  Vs Shallow Copy :
+
+public class Test {
+
+    int wheel;
+    int speed;
+    String name;
+
+    Test(int wheel){
+       this.wheel=wheel;
+    }
+
+    Test(Test test){
+      this.wheel=test.wheel;
+      this.speed=test.speed;
+      this.name=test.name;
+    }
+
+    public static void main(String[] args) {
+       Test test = new Test(4);
+        System.out.println(test.wheel); // 4
+
+        // deep copy :- to copy the values
+       Test test1 = new Test(test);
+        System.out.println(test1.wheel); // 4
+        test.wheel=6;
+        System.out.println(test.wheel); // 6 
+        System.out.println(test1.wheel); // 4
+
+        test.wheel= 18;
+
+        // same reference -> shallow copy : to copy the reference
+        Test test2 = test;
+        System.out.println(test.wheel); // 18
+        System.out.println(test2.wheel); // 18
+
+
+    }
+}
+
+
+
+
+
+
+ 
