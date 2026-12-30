@@ -104,4 +104,362 @@ Important rules to create an immutable class:
 
 ------------------------------------------------------------------------- INHERITANCE ---------------------------------------------------------------------------------------
 
+1.What is Inheritance ? 
+      - Inheritance is an OOP concept in which one class acquires the properties (variables) and behaviours (methods) of another class.
+      - or Simple definition: Inheritance allows one class to reuse the code of another class.
+      - extends keyword is used for class inheritance.
+      - creating an IS-A relationship.
+🔹 Important clarity :
+  - Child class values ko inherit nahi karta, sirf variables & methods inherit karta hai.
+  - Parent object me p.age = 17 set karne se child ke object me value nahi aayegi.
+2️⃣ Terminology
+        - Child → Parent
+        - Subclass → Superclass
+        - Derived class → Base class
+note:- jab child bol rhe ho to parent bolo  and jab derived class bol rhe ho to base class bolo or jab subclass bol rhe ho to super class bolo.
 
+3️⃣ IS-A Relationship Example:
+     - Inheritance IS-A relationship hoti hai.
+     - eg:-Dog is-a Animal.
+     - Child class parent ke type ka hota hai.
+
+🔷 Why?
+✔ Code reusability
+✔ Avoid duplication
+✔ Easy maintenance
+✔ Supports polymorphism
+✔ Extends functionality of existing class
+
+
+🔷 Types of Inheritance :
+           Single Inheritance.
+           Multilevel Inheritance.
+           Hierarchical Inheritance.
+           Multiple Inheritance.
+           Hybrid Inheritance.
+
+      1. Single Inheritance
+              - Single inheritance means one child class inherits from one parent class.
+            Example:
+                   class Animal {
+                       void eat() {
+                           System.out.println("Eating");
+                       }
+                   }
+                   class Dog extends Animal {
+                       void bark() {
+                           System.out.println("Barking");
+                       }
+                   }
+
+      2. Multilevel Inheritance
+              - Multilevel inheritance means a class inherits from another child class, forming a chain of inheritance.
+           Example:
+                   class Animal {
+                       void eat() {
+                           System.out.println("Eating");
+                       }
+                   }
+                   class Dog extends Animal {
+                       void bark() {
+                           System.out.println("Barking");
+                       }
+                   }
+                   class Puppy extends Dog {
+                       void weep() {
+                           System.out.println("Weeping");
+                       }
+                   }
+
+      3. Hierarchical Inheritance
+               - Hierarchical inheritance means multiple child classes inherit from the same parent class.
+            Example:
+                   class Animal {
+                       void eat() {
+                           System.out.println("Eating");
+                       }
+                   }
+                   class Dog extends Animal {
+                       void bark() {
+                           System.out.println("Barking");
+                       }
+                   }
+                   class Cat extends Animal {
+                       void meow() {
+                           System.out.println("Meowing");
+                       }
+                   }
+
+      4. Multiple Inheritance 
+              - Multiple inheritance means one child class inherits from more than one parent class.
+              - Java does not support multiple inheritance through classes.
+            Example (not allowed):
+                   class Father {
+                       void property() {}
+                   }
+                   class Mother {
+                       void property() {}
+                   }
+                   // Not allowed in Java
+                   class Child extends Father, Mother {
+                   }
+              - Why does Java not support it?
+                        - One major reason is the Diamond Problem.
+                        - Suppose both parent classes have a method with the same name. The child class may face ambiguity about which method to inherit.
+              - Solution in Java:
+                        - Multiple inheritance through classes is not supported.
+                        - Multiple inheritance through interfaces is supported, with rules for resolving conflicting default methods.
+                     Example:
+                              interface Father {
+                                  default void property() {
+                                      System.out.println("Father property");
+                                  }
+                              }
+                              interface Mother {
+                                  default void property() {
+                                      System.out.println("Mother property");
+                                  }
+                              }
+                              class Child implements Father, Mother {
+                                  @Override
+                                  public void property() {
+                                      Father.super.property();
+                                  }
+                              }
+
+      5. Hybrid Inheritance
+                 - Hybrid inheritance means a combination of two or more types of inheritance.
+             Example structure:
+                 - Java does not support multiple inheritance through classes:
+                   Example:
+                        class D extends B, C { } // Compilation error
+                 - But Java supports multiple inheritance of type through interfaces:
+                   Example:
+                               class A {
+                                   void showA() {
+                                       System.out.println("Class A");
+                                   }
+                               }
+                               // Interface C
+                               interface C {
+                                   void showC();
+                               }
+                               // B inherits A
+                               class B extends A {
+                                   void showB() {
+                                       System.out.println("Class B");
+                                   }
+                               }
+                               // D inherits B and implements C
+                               class D extends B implements C {
+                                   public void showC() {
+                                       System.out.println("Interface C");
+                                   }
+                                   void showD() {
+                                       System.out.println("Class D");
+                                   }
+                               }
+                               public class Main {
+                                   public static void main(String[] args) {
+                                       D obj = new D();
+                                       obj.showA();
+                                       obj.showB();
+                                       obj.showC();
+                                       obj.showD();
+                                   }
+                               }
+
+
+Note:- 
+6️⃣ Object Class Inheritance (Implicit) :
+                              - ✔ Every class automatically extends Object.
+                              - Java by default single inheritance follow karta hai.
+
+7️⃣ Constructor Behavior in Inheritance / Constructor Rules :
+    - Jab child ka object banta hai:
+                          - Parent constructor pehle
+                          - Child constructor baad me
+                          - Order: Top → Down
+
+ANALYSIS CASE-1:
+A()
+⬆
+B()
+A a = new A(); // A class constructor called.
+B b = new B(); // A class constructor called,then B class constructor called.
+
+ANALYSIS CASE-2:
+      . . . .
+      .  A  .
+      . . . .
+      ⬆     ⬆ 
+. . . .   . . . .
+.  C  .   .  B  .
+. . . .   . . . .
+A a = new A(); // A class constructor called.
+B b = new B(); // A class constructor called,then B class constructor called.
+C c = new C(); // A class constructor called,then C class constructor called.
+
+ANALYSIS CASE-2:
+      . . . .
+      .  A  .
+      . . . .
+      ⬆     ⬆
+. . . .   . . . .
+.  C  .   .  B  .
+. . . .   . . . .
+   ⬆  
+. . . .
+.  D  .
+. . . .
+A a = new A(); // A class constructor called.
+B b = new B(); // A class constructor called,then B class constructor called.
+C c = new C(); // A class constructor called,then C class constructor called.
+D d = new D(); // A class constructor called,then C class constructor called,then D class constructor called.
+
+
+8️⃣ Access Control in Inheritance : 
+| Modifier  | Child Access             |
+| --------- | ------------------------ |
+| private   | ❌                        |
+| default   | ✔ (same package)         |
+| protected | ✔ (best for inheritance) |
+| public    | ✔ everywhere             |
+Access-control checking Rule:
+- is this class accessible?
+- if yes, then check access modifier of methods.
+
+
+2. Explain IS-A Relationship ?
+         - IS-A relationship represents inheritance.
+         - It means one class is a type of another class.
+      Example:
+            class Animal {
+            }
+            class Dog extends Animal {
+            }
+       Explanation:
+               - Dog IS-A Animal.
+               - Dog is a type of Animal.
+               - Achieved using extends (classes) or implements (interfaces).
+
+
+3. Explain HAS-A Relationship ?
+        - HAS-A relationship represents a relationship between two classes where one class contains a reference (object) of another class.
+        - It is achieved through Association.
+                Association: Association represents a relationship between two independent classes where objects of one class are connected to objects of another class.
+        - Association has two important types:
+                  1. Aggregation (Weak HAS-A Relationship)
+                  2. Composition (Strong HAS-A Relationship)
+             1.Aggregation (Weak HAS-A Relationship) :
+                       - Aggregation is a type of association where one class contains a reference to another class, but both objects can exist independently.
+                     Example: Department HAS-A Teacher.
+                                                 class Teacher {
+                                                     String name;
+
+                                                     Teacher(String name) {
+                                                         this.name = name;
+                                                     }
+                                                 }
+
+                                                 class Department {
+                                                     Teacher teacher;
+
+                                                     Department(Teacher teacher) {
+                                                         this.teacher = teacher;
+                                                     }
+                                                 }
+
+                                                 public class Main {
+                                                     public static void main(String[] args) {
+
+                                                         Teacher teacher = new Teacher("Rahul");
+
+                                                         Department department = new Department(teacher);
+                                                     }
+                                                 }
+                            Explantion :
+                                  - Teacher object is created independently.
+                                  - Department contains a reference to Teacher.
+                                  - If Department is destroyed, Teacher can still exist.
+             2. Composition (Strong HAS-A Relationship) :
+                        - Composition is a type of association where one class owns another class object, and both objects have a dependent lifecycle.
+                      Example: House HAS-A Room.
+                                           class Room {
+                                               void display() {
+                                                   System.out.println("Room exists");
+                                               }
+                                           }
+
+                                           class House {
+                                               private Room room;
+
+                                               House() {
+                                                   room = new Room();
+                                               }
+                                           }
+
+                                           public class Main {
+                                               public static void main(String[] args) {
+
+                                                   House house = new House();
+                                               }
+                                           }
+                       Explanation:
+                              - Room object is created inside the House class.
+                              - House owns the Room object.
+                              - Room is considered a part of House.
+                              - In this example, Room's lifecycle is managed by House.
+
+
+4. Explain Method Overriding ?
+      - Method overriding means a child class provides its own implementation of a method already defined in the parent class.
+    Rules:
+        1. Method name must be the same.
+        2. Parameters must be the same.
+        3. Return type must be the same or covariant.
+        4. Access level cannot be more restrictive.
+        5. @Override annotation is recommended.
+        6. Static methods are hidden, not overridden.
+   Usage:
+         Animal a = new Dog();
+         a.sound(); // Dog barks
+   Important: Method overriding supports runtime polymorphism (dynamic method dispatch).
+
+5. Explain This keyword ?
+it refers instance of current class.
+- properties access kr skte ho
+- method access kr skte ho
+- even static chije v access kr skte ho
+- it can't be use inside static area like method,block.
+- can call current class constructor like, this(), this(age) etc. but during constructor call it should be the first stament except for method call kbhi v use kr skte ho.
+- using this keyword Constructor chaining must be linear, not circular. it can be same class (without inheritance) and with inheritance v hota hai.
+
+6. Explain Super keyword ?
+it refers to immediate parent class.
+It has three main uses:
+     1. Access parent class variable.
+     2. Call parent class method.
+     3. Call parent class constructor
+- super.method() aur super.variable Child class ke kisi bhi instance method se call ho sakta hai / Child class ke constructor se bhi call ho sakta hai.
+- method ya variable call krte time First statement hona zaroori nahi. agr constructor se kr rhe hai to orna nhi
+- Static context (static method / main) se nahi
+- can call immediate parent class constructor like, super(), super(age) etc. Parent class constructor ko super() sirf aur sirf child class ke constructor se hi call kiya ja sakta hai.
+  and First statement hona mandatory.
+
+7. Explain Object Class Inheritance ?
+         - Object is the root class of Java's class hierarchy.
+         - Every class in Java directly or indirectly inherits from the Object class, except Object itself.
+         - methods name present in object class: 
+                        - public final Class<?> getClass()    : Returns runtime class information.
+                        - public int hashCode()               : Returns hash code of object.
+                        - public boolean equals(Object obj)   : Compares objects according to its implementation.
+                        - protected Object clone()            : creates a copy of an existing object.
+                        - public String toString()            : Returns string representation of object.
+                        - public final void notify()          : Wakes up one waiting thread.
+                        - public final void notifyAll()       : Wakes up all waiting threads.
+                        - public final void wait(long timeout): Makes the current thread wait.
+                                         - Overloaded forms: public final void wait(long timeout, int nanos) , public final void wait() 
+                        - protected void finalize()           : associated with Garbage Collection for cleanup but deprecated since Java 9 alternative is try-with-resources
+
+---------------------------------------------------------------------- Polymorphism -----------------------------------------------------------------------------------------
