@@ -1,0 +1,60 @@
+1. What are Access Modifiers in Java ?
+       - Access Modifiers are keywords in Java that control the visibility and accessibility of classes, variables, methods, and constructors.
+       - Java has four access levels:
+                                1. private
+                                2. default (no keyword)
+                                3. protected
+                                4. public
+         1. private
+               private members can be accessed only within the same class.
+         2. default (Package-Private)
+               Default access modifier means when no access modifier is specified, the member can be accessed only within the same package.
+         3. protected
+               protected members can be accessed:
+                                   - Within the same class.
+                                   - Within the same package.
+                                   - In subclasses located in different packages, subject to Java's protected-access rules.
+         4. public
+                public members can be accessed from anywhere, provided the class itself is accessible.
+
+2. Access Modifier Visibility Table ?
+| Access Modifier | Same Class | Same Package | Different Package (Subclass) | Different Package (Non-Subclass) |
+| :-------------- | :--------- | :----------- | :--------------------------- | :------------------------------- |
+| private         | Yes        | No           | No                           | No                               |
+| default         | Yes        | Yes          | No                           | No                               |
+| protected       | Yes        | Yes          | Yes*                         | No                               |
+| public          | Yes        | Yes          | Yes                          | Yes                              |
+
+3. Class-Level Access Restrictions ?
+         - Class-level access modifiers are the modifiers that can be applied to top-level classes and nested classes.
+     A. Top-Level Class
+                 - A top-level class is a class declared directly inside a package, not inside another class.
+                 - A top-level class can have only two access levels:
+                                                                    1. public
+                                                                    2. default (no modifier)
+                                    // Public class
+                                    public class Student {
+                                    }
+
+                                    // Default class
+                                    class Teacher {
+                                    }
+                    Note:- Java does not allow top-level classes to be private or protected.
+     B. Nested Class
+             - A nested class is a class declared inside another class.
+             - A nested class can use all four access modifiers.
+                                    public class Outer {
+
+                                        private class A {
+                                        }
+
+                                        protected class B {
+                                        }
+
+                                        class C {
+                                        }
+
+                                        public class D {
+                                        }
+                                    }
+

@@ -839,6 +839,335 @@ Note:- Real polymorphism = Runtime polymorphism only.
 
 -------------------------------------------------------------------Abstraction------------------------------------------------------------------------------------------------
 
+1. What is Abstraction?
+       - Abstraction is hiding the implementation details /internal working and showing only the essential features(like, Start/Stop engine,Accelerate / Brake without 
+         knowing how to start...)  to the user.
+         Think of it like: when you drive a car, you use the steering, brake, and accelerator without knowing how the engine works inside.
+Why?
+    ✔ To reduce complexity
+    ✔ To show only necessary details
+    ✔ To improve code maintainability
+    ✔ To define a blueprint for other classes
+🧩 How to Achieve Abstraction in Java
+    There are 2 main ways to achieve abstraction:
+                               Using Abstract Classes 
+                               Using Interfaces
+
+       1. Abstract Class
+             - Abstract class is a class declared using the abstract keyword. It cannot be instantiated directly and can contain both abstract and non-abstract methods.
+               Example:
+                            abstract class Animal {
+
+                                // Abstract method
+                                abstract void sound();
+
+                                // Concrete method
+                                void eat() {
+                                    System.out.println("Animal is eating");
+                                }
+                            }
+
+                            class Dog extends Animal {
+
+                                @Override
+                                void sound() {
+                                    System.out.println("Dog barks");
+                                }
+                            }
+
+                            public class Main {
+
+                                public static void main(String[] args) {
+
+                                    // Animal a = new Animal(); // Not allowed
+
+                                    Dog d = new Dog();
+
+                                    d.sound();
+                                    d.eat();
+                                }
+                            }
+           Important points:
+                   - Declared using the abstract keyword.
+                   - Cannot create an object directly.
+                   - Can contain abstract and concrete methods.
+                   - Can contain constructors and variables.
+                   - Can have static methods.
+                   - Can extend another class and implement interfaces.
+                   - A child class must implement inherited abstract methods unless the child is also abstract.
+
+      Abstract Methods :
+                 - Abstract method is a method that is declared without a method body (implementation).
+            Example:
+                          abstract class Animal {
+                                       abstract void sound();
+                          }
+           Important rules:
+                   - Abstract methods are declared using the abstract keyword.
+                   - Abstract methods cannot have a body.
+                   - Abstract methods cannot be private, static, or final.
+                   - An abstract method must be declared inside an abstract class or interface.
+                   - A concrete child class must implement inherited abstract methods.
+
+       2. Interface :
+                - Interface is a reference type in Java that defines a contract (set of behaviours) that implementing classes must follow.
+                - It is declared using the interface keyword.
+            Example:
+                         interface Animal {
+                             void sound();
+                         }
+                         class Dog implements Animal {
+                             @Override
+                             public void sound() {
+                                 System.out.println("Dog barks");
+                             }
+                         }
+             Usage:
+                   Animal a = new Dog();
+                   a.sound();
+           Important points:
+                   - Declared using the interface keyword.
+                   - A class implements an interface using implements.
+                   - An interface cannot be instantiated directly.
+                   - A class can implement multiple interfaces.
+                   - Interface abstract methods are implicitly public abstract.
+                   - Interface variables are implicitly public static final.
+                   - Interfaces can also contain default, static, and private methods (Java 8 and Java 9 onwards, respectively).
+                   - Interfaces do not have constructors.
+
+2. Abstract Class vs Interface – When to Use?
+       1. When to use an Abstract Class?
+                 - Use an abstract class when related classes share common properties and some common implementation (methods).
+                   Real-Life Example:
+                              Consider a Vehicle system.
+                                   - Car, Bike and Bus are all vehicles.
+                                   - All vehicles have common properties like color, speed.
+                                   - All vehicles can have common methods like start() and stop().
+                                   - But each vehicle may have a different implementation of fuelType().
+                              Why Abstract Class?
+                                   - Because Car and Bike are related (both are Vehicles) and share common properties and implementations.
+       2. When to use an Interface?
+                - Use an interface when different classes need to follow the same contract (rules), even if they are not related through inheritance.
+                  Real-Life Example:
+                              Consider a Payment system.
+                                   - CreditCard, UPI and PayPal are different payment methods.
+                                   - All must provide a pay() method.
+                                   - Their payment implementations are different.
+                              Why Interface?
+                                   - Because different classes can follow the same contract without needing to share a common parent class.
+
+3. What if two interfaces have the same default method?
+         - The implementing class must override that method to resolve the conflict.
+                       class C implements A, B {
+                           @Override
+                           public void show() {
+                               A.super.show();
+                               B.super.show();
+                           }
+                       }
+
+4. Explain Functional Interface
+         - Functional interface is an interface that contains exactly one abstract method.
+         - It can contain multiple default and static methods.
+         Example:
+                       @FunctionalInterface
+                       interface Calculator {
+                           int add(int a, int b);
+                       }
+        Implementation using a normal class:
+                       class MyCalculator implements Calculator {
+                           @Override
+                           public int add(int a, int b) {
+                               return a + b;
+                           }
+                       }
+       Implementation using Lambda Expression:
+                       public class Main {
+                           public static void main(String[] args) {
+                               Calculator c = (a, b) -> a + b;
+                               System.out.println(c.add(10, 20));
+                           }
+                       }
+     Important points:
+          - Contains exactly one abstract method.
+          - Can contain multiple default and static methods.
+          - Can use the @FunctionalInterface annotation.
+          - Supports Lambda Expressions.
+          - Used in Java 8 functional programming.
+
+
+5. Explain Marker Interface ?
+           - Marker interface is an interface that does not contain any methods or fields. It is used to mark a class with a special meaning so that Java or a 
+            framework can recognize it.
+            Example:
+                   class Student implements java.io.Serializable {
+                       int id;
+                       String name;
+                   }
+          Here:
+                - Serializable is a marker interface.
+                - It does not declare any methods.
+                - It marks the Student class as eligible for Java serialization, subject to serialization rules.
+         Common examples:
+                   | Marker Interface | Purpose                                                        |
+                   | :--------------- | :------------------------------------------------------------- |
+                   | Serializable     | Marks objects as eligible for serialization                    |
+                   | Cloneable        | Indicates that Object.clone() can make a field-by-field copy   |
+
+                                                                         MCQ OOPS
+                                                                         -----------
+
+Q1.
+
+class A {
+    static void show() {
+        System.out.println("A");
+    }
+}
+
+class B extends A {
+    static void show() {
+        System.out.println("B");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        A a = new B();
+        a.show();
+    }
+}
+
+
+Output: A
+
+
+
+Q2. Which statements are TRUE?
+- A final method can be overloaded
+- A final class can implement an interface
+- A private method can be overridden
+- A constructor can be static
+Output: A) 1 & 2
+
+
+Q3. 
+class Parent {
+    void test(Object o) {
+        System.out.println("Object");
+    }
+
+}
+
+class Child extends Parent {
+    void test(String s) {
+        System.out.println("String");
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        p.test("Hello");
+    }
+}
+Output: Object because Yahan overriding ho hi nahi rahi ❌. Signature same nahi hai, isliye overriding nahi, balki overloading hai.
+        or jab p.test("Hello") kr rhe hai to child class ka test method compile time pe visible hee nhi hai compiler ko. jab ki normal method overloading me overloading 
+        methods visible hote hain.
+
+
+
+Q4. will it give compile time error or not ?
+class Parent {
+     Parent() {
+     print();
+    }
+
+    void print(){
+
+    }    
+}
+Output: No, perfectly valid, Non-static → Non-static ko call kr skte hai.
+
+
+
+Q5.
+class Base {
+    Base() {
+        print();
+    }
+
+    void print() {
+        System.out.println("Base");
+    }
+}
+
+class Derived extends Base {
+    int x = 10;
+
+    Derived() {
+        print();
+    }
+
+    void print() {
+        System.out.println(x);
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        new Derived();
+    }
+}
+
+
+Output:
+0
+10
+
+
+Q6. 
+
+interface A {
+    default void show() {
+        System.out.println("A");
+    }
+}
+
+interface B {
+    default void show() {
+        System.out.println("B");
+    }
+}
+
+class C implements A, B {
+    public void show() {
+        A.super.show();
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        new C().show();
+    }
+}
+
+Output: A 
+if show not overriden in C then it give us ambiguity problem.
+
+
+
+
+Q7. Can we override a method and reduce visibility?
+protected void process() {}
+Overridden as:
+void process() {}
+why ?
+Ans : No, visibility kam (reduced) ho gayi. protected → visible to subclasses + same package 
+Overriding rule: Overridden method must have same or wider visibility.
+
+
+ 
 
 
 
