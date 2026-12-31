@@ -463,3 +463,412 @@ It has three main uses:
                         - protected void finalize()           : associated with Garbage Collection for cleanup but deprecated since Java 9 alternative is try-with-resources
 
 ---------------------------------------------------------------------- Polymorphism -----------------------------------------------------------------------------------------
+
+1.  What is Polymorphism? 
+     - Polymorphism is a combination of two Greek words: Poly = Many ,  Morph = Forms.
+     - it is one of the principle of oops which means one thing can take multiple forms.
+
+🔷 Why?
+    ✔ Code flexibility
+    ✔ Behavior change allowed(Same method call karne par different objects apne according different behavior (output) de sakte hain.)
+    ✔ Achieves loose coupling (after abstraction)
+    ✔ Improves scalability & maintainability
+
+🔷 Java supports two main types of polymorphism:
+         1. Compile-time Polymorphism
+         2. Runtime Polymorphism
+
+      1. Compile-time Polymorphism :
+                - Compile-time polymorphism means the method to be called is decided by the compiler at compile time.
+                - It is achieved through method overloading.
+                  Example:
+                                      class Calculator {
+
+                                          int add(int a, int b) {
+                                              return a + b;
+                                          }
+
+                                          int add(int a, int b, int c) {
+                                              return a + b + c;
+                                          }
+
+                                          double add(double a, double b) {
+                                              return a + b;
+                                          }
+                                      }
+                  Usage:
+                       Calculator c = new Calculator();
+                       System.out.println(c.add(10, 20));
+                       System.out.println(c.add(10, 20, 30));
+                       System.out.println(c.add(10.5, 20.5));
+                Here, the same method name add() performs different operations depending on the arguments.
+
+                 Method Overloading :
+                         - Method overloading means defining multiple methods with the same name but different parameter lists within the same class (or inherited 
+                           method context).
+                    Rule:-
+                    ------
+                      1. Same method name 
+                      2. No. of parameters are same(data types different)                             eg- (String email,boolean true) or ( int age,char ch).
+                      3. data types same ( order different )                                          eg- (String name,int age) or (int age,String name)
+                      4. no. of parameters are different then well & good , already polymorphism.      eg-(double price) or (float f,String password).
+                    ✔ Return type may differ,
+                    ❌ Only return type change → Not allowed (parameters must differ).
+
+           compile-time cases Analysis:-
+           ----------------------------
+
+                      Happy scinario :
+                      ----------------
+                                         class Test {
+
+                                             void m1(Object obj) {
+                                                 System.out.println("Object version called");
+                                             }
+
+                                             void m1(String name) {
+                                                 System.out.println("String version called");
+                                             }
+
+                                             public static void main(String[] args) {
+
+                                                 Test t = new Test();
+
+                                                 t.m1("sahil");  // Output = String version called
+                                             }
+                                         }
+
+                      compile-time ambiguity cases :
+                      ------------------------------
+                                      🔹 Case-1: int-double vs double-int
+                                      ❌ Problem :
+                                                    void m1(int a, double b) {}
+                                                    void m1(double a, int b) {}
+                                                    dog.m1(10, 10); // ambiguous
+                                      ✅ Solutions :
+                                      ✔ Solution-1: Explicit casting
+                                                  dog.m1(10, 10.0);
+                                                  dog.m1((int)10, (double)10);
+                                      ✔ Solution-2: Exact match method add karo
+                                                  void m1(int a, int b) {}
+                                      ✔ Solution-3: Method name change (BEST design)
+                                                void m1IntDouble(int a, double b) {}
+                                                void m1DoubleInt(double a, int b) {}
+
+                                      🔹 Case-2: null with String vs StringBuilder
+                                      ❌ Problem :
+                                                  void m1(String s) {}
+                                                  void m1(StringBuilder sb) {}
+                                                  dog.m1(null); // ambiguous
+                                      ✅ Solutions :
+                                      ✔ Solution-1: Explicit casting
+                                                 dog.m1((String) null);
+                                                 dog.m1((StringBuilder) null);
+                                      ✔ Solution-2: Common parent + override
+                                                 void m1(Object o) {}
+                                      ✔ Solution-3: Method rename (clean design)
+                                                 void m1String(String s) {}
+                                                 void m1StringBuilder(StringBuilder sb) {}
+
+                                      🔹 Case-3: Wrapper classes ambiguity
+                                      ❌ Problem :
+                                                void m1(Integer i) {}
+                                                void m1(Double d) {}
+                                                dog.m1(null); // ambiguous
+                                      ✅ Solutions :
+                                      ✔ Solution-1: Explicit casting 
+                                                 dog.m1((Integer) null);
+                                                 dog.m1((Double) null);
+                                      ✔ Solution-2: Use Object
+                                               void m1(Object o) {}
+                                      ✔ Solution-3: Avoid overload on wrappers
+                                               - Industry best practice, Use meaningful method names instead.
+
+                                      🔹 Case-4: Autoboxing + Widening
+                                      ❌ Problem :
+                                                 void m1(int a, long b) {}
+                                                 void m1(long a, int b) {}
+                                                 dog.m1(10, 10); // ambiguous
+                                      ✅ Solutions :
+                                      ✔ Solution-1: Force type
+                                                dog.m1(10, 10L);
+                                                dog.m1(10L, 10);
+                                      ✔ Solution-2: Add exact signature
+                                               void m1(int a, int b) {}
+
+                                      🔹 Case-5: Var-args confusion
+                                      ❌ Problem :
+                                                 void m1(int... a) {}
+                                                 void m1(int a, int b) {}
+                                                 dog.m1(10, 20); // ambiguous
+                                      ✅ Solutions :
+                                      ✔ Solution-1: Remove var-args if not needed
+                                      ✔ Solution-2: Use array explicitly
+                                                 dog.m1(new int[]{10, 20});
+
+
+
+      2. Runtime Polymorphism :
+                - Runtime polymorphism means the same method call on a parent reference executes different method implementations depending on the actual runtime object.
+                - It is achieved through method overriding.
+                  Example:
+                                    class Animal {
+
+                                        void sound() {
+                                            System.out.println("Animal makes sound");
+                                        }
+                                    }
+
+                                    class Dog extends Animal {
+
+                                        @Override
+                                        void sound() {
+                                            System.out.println("Dog barks");
+                                        }
+                                    }
+
+                                    class Cat extends Animal {
+
+                                        @Override
+                                        void sound() {
+                                            System.out.println("Cat meows");
+                                        }
+                                    }
+                    Usage:
+                                    Animal a;
+
+                                    a = new Dog();
+                                    a.sound();  // Dog barks
+
+                                    a = new Cat();
+                                    a.sound();  // Cat meows
+                            Here:
+                               - Parent reference = Animal
+                               - Actual object = Dog or Cat
+                               - Method execution depends on the actual object.
+        Method Overriding :
+                - Method overriding means a child class provides its own implementation of a method already defined in its parent class.
+           Rules:
+               1. Method name must be the same.
+               2. Parameters must be the same.
+               3. Must be in different classes with inheritance
+               4. Return type must be the same or covariant(Parent se chhota (child type)) return type.
+               5. Access modifier cannot be more restrictive.
+               6. @Override annotation is recommended.
+
+🔹 Core Requirements for Runtime Polymorphism :
+        1. Inheritance required 
+                   – A child class must extend a parent class (or implement an interface).
+        2. Method Overriding required 
+                   – The child class must provide its own implementation of an inherited instance method.
+        3. Parent Reference + Child Object 
+                  – parent reference holding a child object. eg- Parent p = new Child(); // mandatory
+        | Member             | Runtime Polymorphism |
+        | :----------------- | :------------------- |
+        | Instance methods   | Supported            |
+        | Variables (Fields) | Not supported        |
+        | Constructors       | Not supported        |
+        | Static methods     | Not supported        |
+        | Private methods    | Not supported        |
+        | Final methods      | Cannot be overridden |
+⚠️ Important Points:
+        - Variables are hidden, not overridden.
+        - Static methods are hidden, not overridden.
+        - Constructors cannot be overridden because they are not inherited.
+        - Private methods cannot be overridden because they are not accessible to child classes.
+     Example :
+            ❌ Variables (Instance & Static) :
+                                      - Override nahi hote
+                                      - Sirf hidden
+                                      - Compile-time binding
+                                      - Reference type decides
+                                      - ex: A obj = new B();
+                                            System.out.println(obj.x); // Parent variable
+            ❌ Static Methods :
+                          - Override nahi hote
+                          - Method hiding hoti hai
+                          - Compile-time binding
+                          - Reference decides
+                          - ex :  A obj = new B();
+                                  obj.staticMethod(); // Parent version
+            ❌ Constructors :
+                         - Override nahi hote
+                         - reason : Because a constructor’s name must be exactly the same as its class name, and when a class is inherited, the class name changes—so the constructor cannot belong to the child class.
+                         - eg :  class A {
+                                      A() { System.out.println("A"); }
+                                  }
+                                 class B extends A {
+                                       B() { 
+                                        super(); // calls parent constructor, does NOT inherit
+                                      System.out.println("B"); 
+                                  }}
+                                 
+            ❌ Private Methods :
+                           - Override nahi hote
+                           - Compile-time binding
+            ❌ Final Methods :
+                           - Override nahi hote
+🔹 Overriding Special Rules (Polymorphism ke andar) :
+    ✔ Access Modifier
+             - Child method more restrictive nahi ho sakta
+    ✔ Exception Rule
+             - Checked exception → same or narrower
+    ✔ Return Type
+             - Covariant return type allowed
+    ✔ Can overridden method call parent method?
+             - YES 👉 using super.method()
+
+🔹 Why Parent Reference = Child Object?
+Parent p = new Child();
+p.method();
+   - Reference decide karta hai kaunsa method call ho sakta hai
+   - Object decide karta hai kaunsa overridden version chalega.
+✅ Parent reference ka fayda :
+                                    Car car;
+                                          if(type.equals("electric")) {
+                                                  car = new ElectricCar();
+                                          } else {
+                                                 car = new PetrolCar();
+                                          }   car.drive(); // SAME LINE, DIFFERENT BEHAVIOR
+✔ Runtime decision
+✔ No code duplication
+✔ Open for extension, closed for modification (SOLID Principle)
+
+🔹 Object Reference Game ?
+                     class Animal {
+                         void sound() {
+                             System.out.println("Animal sound");
+                         }
+                     }
+
+                     class Dog extends Animal {
+                         @Override
+                         void sound() {
+                             System.out.println("Bark");
+                         }
+                     }
+
+                     Animal a = new Dog();
+                     a.sound(); // Bark
+
+                     📌 Decision runtime pe hota hai :
+                                               - Reference → Animal
+                                               - Object → Dog
+                                               - Dog ne override kiya → Dog ka method call
+                     ❓ Agar override nahi kiya?
+                                               - Parent ka method call hoga
+
+🔹 Casting Analysis (POLYMORPHISM SUPPORTING PART) ?
+
+❌ Case-1 (Invalid Downcasting)  :
+Parent p = new Parent();
+Child c = (Child) p; // Runtime error ClassCastException
+ reson :=> Reference cast ho sakta hai, object cast nahi hota. But runtime pe JVM object ko check karta hai — reference ko nahi.
+
+✅ Case-2 (Safe Downcasting) :
+Parent p = new Child(); // Upcasting
+Child c = (Child) p;   // Safe downcasting
+ reson :=> Actual object = Child, Reference change ho raha hai, object nahi.
+ 
+Note:- Real polymorphism = Runtime polymorphism only.
+
+
+
+🔹 What is Dynamic Method Dispatch in Java?
+           - Dynamic Method Dispatch is a mechanism in Java through which an overridden method is called at runtime based on the actual object, even when a parent 
+             class reference is used.
+    Important Points:
+               - It is used to achieve Runtime Polymorphism.
+               - It requires inheritance (or interface implementation).
+               - Method overriding is required.
+               - Parent class reference can hold a child class object.
+               - The actual object's overridden method is executed at runtime.
+
+
+🔹 What is Method Binding in Java?
+            - Method Binding means connecting a method call with its actual method implementation.
+              In simple words, it determines which method will be executed when a method is called.
+            - Method Binding has two types:
+                       1. Static Binding (Early Binding)
+                       2. Dynamic Binding (Late Binding)
+        1. Static Binding (Early Binding) :
+                 - Static Binding means the method call is resolved by the compiler at compile time.
+                          - Method call is resolved at compile time.
+                          - It is also known as Early Binding.
+                          - It is generally associated with method overloading.
+                          - Private, static and final methods use static binding.
+        2. Dynamic Binding (Late Binding) :
+                 - Dynamic Binding means the method call is resolved at runtime based on the actual object.
+                          - Method call is resolved at runtime.
+                          - It is also known as Late Binding.
+                          - It is associated with method overriding.
+                          - It supports Runtime Polymorphism.
+                          - It applies to overridden instance methods.
+
+🔹 Explain Covariant Return Type ?
+             - Covariant return type means an overridden method in a child class can return a more specific type (child type) than the return type declared in the 
+               parent class.
+               In simple words, the child class can return its own class type instead of the parent's class type.
+       Example:
+               class Animal {
+               }
+
+               class Dog extends Animal {
+               }
+
+               class Parent {
+
+                   Animal getObject() {
+                       return new Animal();
+                   }
+               }
+
+               class Child extends Parent {
+
+                   @Override
+                   Dog getObject() {
+                       return new Dog();
+                   }
+               }
+       Here:
+               - Parent method returns Animal.
+               - Child overridden method returns Dog.
+               - Dog is a child of Animal.
+               - Therefore, this is a valid covariant return type.
+      Important: Covariant return types are supported in method overriding, not method overloading.
+
+-------------------------------------------------------------------Abstraction------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
