@@ -1,0 +1,197 @@
+1. length() :
+     - Returns the total number of characters in a String.
+Example :
+       String str = "Java";
+       System.out.println(str.length()); // 4
+
+2. charAt() :
+     - Returns the character present at the specified index.
+Example :
+       String str = "Java";
+       System.out.println(str.charAt(0)); // J
+       System.out.println(str.charAt(2)); // v
+
+3. substring() :
+     - Returns a part of a String based on the specified index.
+Example :
+       String str = "Programming";
+       System.out.println(str.substring(3));    // gramming
+       System.out.println(str.substring(0, 7)); // Program
+
+4. contains() :
+     - Checks whether a String contains the specified sequence of characters.
+     - Returns true or false.
+Example :
+       String str = "Hello Java";
+       System.out.println(str.contains("Java")); // true
+       System.out.println(str.contains("Python")); // false
+
+5. equals() :
+     - Compares two Strings based on their content.
+     - It is case-sensitive.
+Example :
+       String s1 = "Java";
+       String s2 = "Java";
+       String s3 = "java";
+       System.out.println(s1.equals(s2)); // true
+       System.out.println(s1.equals(s3)); // false
+
+6. equalsIgnoreCase() :
+     - Compares two Strings without considering uppercase and lowercase differences.
+Example :
+       String s1 = "Java";
+       String s2 = "JAVA";
+       System.out.println(s1.equalsIgnoreCase(s2)); // true
+
+7. compareTo() :
+     - Compares two Strings lexicographically (dictionary-like order), based on their character values.
+     - It returns:
+            - 0 → Both Strings are equal.
+            - Negative value → First String comes before the second.
+            - Positive value → First String comes after the second.
+Example :
+       String s1 = "Apple";
+       String s2 = "Banana";
+       String s3 = "Apple";
+       System.out.println(s1.compareTo(s2)); // Negative value
+       System.out.println(s2.compareTo(s1)); // Positive value
+       System.out.println(s1.compareTo(s3)); // 0
+
+8. startsWith() :
+     - Checks whether a String starts with the specified prefix.
+Example :
+       String str = "Java Programming";
+       System.out.println(str.startsWith("Java")); // true
+       System.out.println(str.startsWith("Python")); // false
+
+9. endsWith() :
+     - Checks whether a String ends with the specified suffix.
+Example:
+       String str = "Java Programming";
+       System.out.println(str.endsWith("Programming")); // true
+       System.out.println(str.endsWith("Java")); // false
+
+10. indexOf() :
+     - Returns the index of the first occurrence of the specified character or String.
+     - If not found, it returns -1.
+Example :
+       String str = "Java Programming";
+       System.out.println(str.indexOf('a'));     // 1
+       System.out.println(str.indexOf("gram"));  // 8
+       System.out.println(str.indexOf('z'));     // -1
+       System.out.println(str.indexOf('z'));     // -1
+
+
+11. lastIndexOf() :
+     - Returns the index of the last occurrence of the specified character or String.
+     - If not found, it returns -1.
+Example :
+       String str = "Java Programming";
+       System.out.println(str.lastIndexOf('a')); // 3
+       System.out.println(str.lastIndexOf('m')); // 13
+       System.out.println(str.lastIndexOf('z')); // -1
+
+12. replace() :
+     - Replaces all occurrences of a specified character or sequence with another character or sequence.
+Example :
+       String str = "Java Programming";
+       System.out.println(str.replace('a', 'o'));
+       // Jovo Progromming
+       System.out.println(str.replace("Java", "Python"));
+       // Python Programming
+
+
+13. split() :
+     - Splits a String into multiple parts based on a specified delimiter and returns a String array.
+Example :
+       String str = "Java,Python,Spring";
+       String[] result = str.split(",");
+       for (String s : result) {
+           System.out.println(s);
+       }
+
+
+14. trim() :
+     - Removes leading and trailing characters whose values are less than or equal to U+0020 (space and certain control characters).
+Example :
+       String str = "   Hello Java   ";
+       System.out.println(str.trim());
+       // Hello Java
+
+15. strip() :
+     - Removes leading and trailing Unicode whitespace characters.
+     - Introduced in Java 11.
+Example :
+       String str = "   Hello Java   ";
+       System.out.println(str.strip());
+       // Hello Java
+
+16. isEmpty() :
+     - Checks whether a String has zero characters.
+     - A String containing spaces is not empty.
+     - Returns true if the length is 0.
+Example :
+       String s1 = "";
+       String s2 = "Java";
+       String s3 = " ";
+       System.out.println(s1.isEmpty()); // true
+       System.out.println(s2.isEmpty()); // false
+       System.out.println(s3.isEmpty()); // false
+
+17. isBlank() :
+     - Checks whether a String is empty or contains only Unicode whitespace characters.
+     - Introduced in Java 11.
+Example :
+       String s1 = "";
+       String s2 = "   ";
+       String s3 = "Java";
+       System.out.println(s1.isBlank()); // true
+       System.out.println(s2.isBlank()); // true
+       System.out.println(s3.isBlank()); // false
+
+18. join() :
+     - Joins multiple Strings using a specified delimiter and returns a single String.
+     - Introduced in Java 8.
+Example :
+       String result = String.join("-", "Java", "Spring", "Boot");
+       System.out.println(result);
+       // Java-Spring-Boot
+
+19. repeat() :
+     - Repeats a String a specified number of times and returns a new String.
+     - Introduced in Java 11.
+Example :
+       String str = "Java ";
+       System.out.println(str.repeat(3));
+       // Java Java Java
+
+20. toUpperCase() :
+     - Converts all letters in a String into uppercase.
+Example :
+       String str = "Hello Java";
+       System.out.println(str.toUpperCase());
+       // HELLO JAVA
+       // HELLO JAVA
+
+
+21. toLowerCase() :
+     - Converts all letters in a String into lowercase.
+Example :
+       String str = "HELLO JAVA";
+       System.out.println(str.toLowerCase());
+       // hello java
+
+22. formatted() :
+     - Formats a String by replacing format specifiers with the supplied values.
+     - Introduced in Java 15.
+Example :
+       String name = "Meraz";
+       int age = 25;
+       String result = "My name is %s and my age is %d".formatted(name, age);
+       System.out.println(result);
+       // My name is Meraz and my age is 25
+
+
+
+
+

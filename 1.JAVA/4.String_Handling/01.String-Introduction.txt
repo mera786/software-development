@@ -1,0 +1,179 @@
+
+1. What is String?
+A String is a sequence of characters used to store text in Java.
+- String is a predefined class available in the java.lang package.
+- It is a non-primitive (reference) data type.
+- String objects are immutable, meaning their value cannot be changed after creation.
+- Strings are enclosed in double quotes.
+- Strings can store letters, numbers, and symbols.
+
+2. How many ways to create String ?
+In Java, we can create a String in two main ways:
+      1. Using String literal.
+      2. Using the new keyword.
+- Using String Literal :
+                 - A String literal is a String value written inside double quotes ("").
+                                  - String literals are stored in the String Constant Pool (SCP).
+                                  - If the same literal already exists in the pool, Java reuses the existing String object.
+                         Example:
+                                  String s1 = "Java";
+                                  String s2 = "Java";
+                                  System.out.println(s1 == s2); // true
+                         Why true?
+                               Both s1 and s2 refer to the same String object in the String Constant Pool.
+ - Using new Keyword :
+         We can create a new String object explicitly using the new keyword.
+                     - It creates a separate String object in heap memory.
+                     - Even if the same String value exists in the String Constant Pool, new creates a separate object.
+        Example:
+             String s1 = new String("Java");
+                 Is statement mein do alag operations hote hain:
+                        1. "Java" ek String literal hai. JVM check karega ki SCP mein available hai ya nahi. Agar nahi hai, toh SCP mein String object create hoga.
+                        2. new String() Heap memory mein ek separate String object create karega.
+        SCP create karne ka kya use hai?
+               SCP ka main purpose hai String objects ko reuse karna aur memory save karna.
+
+3. String Constant Pool (SCP)
+           - The String Constant Pool is part of heap memory in modern Java.where Java maintains String literals to reuse existing String objects.
+        Example:
+             String s1 = "Java";
+             String s2 = "Java";
+             String s3 = "Spring";
+
+4. What is the meaning of String Immutability ?
+         - String immutability means once a String object is created, its value cannot be changed.
+         - If we perform any modification on a String, Java creates a new String object instead of modifying the existing object.
+    Example:
+           String s1 = "Java";
+           s1.concat(" Programming");
+           System.out.println(s1); // Java
+        Why output is Java?
+               Because concat() creates a new String object, but we did not store its returned reference.
+    Correct example:
+            String s1 = "Java";
+            s1 = s1.concat(" Programming");
+            System.out.println(s1); // Java Programming	
+
+5. Why is String Immutable?
+String is immutable for several important reasons:
+        1. Security: 
+                 - Strings are commonly used for passwords, file paths, URLs and database connections. Immutability prevents their values from being changed 
+                   unexpectedly.
+        2. String Constant Pool: 
+                 - Multiple references can safely share the same String object.
+        3. Thread Safety: 
+                 - Immutable String objects can be safely shared between multiple threads without synchronization for their contents.
+        4. HashCode Caching: 
+                 - Since String values cannot change, their hash code can be cached, improving performance when used as keys in HashMap.
+
+6. How to compare String ?
+In Java, we commonly compare Strings in two ways:
+       1. Using == operator.
+       2. Using equals() method.
+
+7. Difference between == and equals() for String ?
+| == operator                                                       | equals() method                                                   |
+| :---------------------------------------------------------------- | :---------------------------------------------------------------- |
+| Compares object references.                                       | Compares String contents.                                         |
+| Checks whether references point to the same object.               | Checks whether values are equal.                                  |
+| Operator.                                                         | Method of String class.                                           |
+| May return true or false depending on references.                 | Returns true if contents are equal.                               |
+| Example: s1 == s2 -> false (different objects in heap)            | Example: s1.equals(s2) -> true (same text value)                  |
+
+8. What is String Concatenation ?
+     - String concatenation means joining two or more Strings together.
+     - Java provides the following ways:
+           1. Using + operator :
+                    String first = "Hello";
+                    String second = "Java";
+                    String result = first + " " + second;
+                    System.out.println(result); // Hello Java
+           2. Using concat() method :
+                    String first = "Hello";
+                    String second = "Java";
+                    String result = first.concat(" ").concat(second);
+                    System.out.println(result); // Hello Java
+
+9. What is String Interning ?
+           - String interning is the process of storing or reusing a String object in the String Constant Pool so that identical String values can share the same 
+             pooled object.
+           - String literals are automatically interned.
+           - We can manually intern a String using the intern() method.
+                intern() Method :
+                            - If the same String value already exists in the pool, it returns the existing pooled reference. Otherwise, it adds the String value to the
+                              pool and returns its reference.
+                          Example :
+                                 String s1 = new String("Java");
+                                 String s2 = s1.intern();
+                                 String s3 = "Java";
+                                 System.out.println(s1 == s2); // false
+                                 System.out.println(s2 == s3); // true
+                          Explanation:
+                                  1. s1 refers to a separate heap String object.
+                                  2. s1.intern() returns the pooled "Java" reference.
+                                  3. s2 stores that pooled reference.
+                                  4. s3 also refers to the same pooled String object.
+                                  5. Therefore, s2 == s3 returns true.
+
+Q8. How to reverse a string in Java?
+Using StringBuilder.reverse() or manually using loops.
+eg- String reversed = new StringBuilder(str).reverse().toString();
+
+Q10. What does substring() in Java.
+Returns part of string between start and end indexes.
+There are two overloaded versions:
+      1. substring(beginIndex) :
+              - Returns characters from the given starting index to the end of the String.
+                Example :
+                     String str = "Programming";
+                     String result = str.substring(3);
+                     System.out.println(result); // gramming
+      2. substring(beginIndex, endIndex) :
+               - Returns characters from beginIndex (inclusive) to endIndex (exclusive).
+                 Example:
+                     String str = "Programming";
+                     String result = str.substring(0, 7);
+                     System.out.println(result); // Program
+
+Q11. How to convert String to int and vice versa?
+Java provides methods through the Integer and String classes.
+      1. String → int :
+            - Use Integer.parseInt().
+             Example:
+                  String str = "100";
+                  int num = Integer.parseInt(str);
+2. int → String :
+          - Use String.valueOf().
+           Example:
+               int num = 100;
+               String str = String.valueOf(num);
+
+
+Q12. Explain String.join() in Java 8.
+Joins multiple strings with a delimiter.
+Example:
+       Joining multiple Strings : 
+              String result = String.join("-", "Java", "Spring", "Boot"); // Java-Spring-Boot
+       Joining Strings from an array :
+              String[] languages = {"Java", "Python", "JavaScript"};
+              String result = String.join(", ", languages); // Java, Python, JavaScript
+       Joining Strings from a List :
+              List<String> names = List.of("Amit", "Rahul", "Meraz");
+              String result = String.join(", ", names);  // Amit, Rahul, Meraz
+
+Q13.Can you convert String to boolean?
+String str = "true";
+yes, Boolean.parseBoolean(str)); // true
+
+
+14. Tell Steps to Create an Immutable Class in Java ?
+   - Declare the class as final.
+   - Make all fields private and final.
+   - Do not provide setter methods.
+   - Initialize all fields via constructor.
+   - If class has mutable objects, return copies : For example, Date, List, or any object that can be changed. 
+     eg -  private final Date dob;
+                 public Date getDob() {
+                        return new Date(dob.getTime()); // return a copy
+                      }
+   - Provide only getters.

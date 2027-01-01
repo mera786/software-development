@@ -1,0 +1,65 @@
+1. Non-Access Modifiers in Java ?
+Non-access modifiers define how a class, method, or variable behaves rather than controlling who can access it.
+Java has several non-access modifiers:
+                                    1. static
+                                    2. final
+                                    3. abstract
+                                    4. synchronized
+                                    5. volatile
+                                    6. transient
+                                    7. native
+                                    8. strictfp
+                                    9. sealed
+                                    10. non-sealed
+
+            1. static
+                   - static is a non-access modifier used to make a member belong to the class rather than individual objects.   
+                   - It can be used with:
+                                     - Variables
+                                     - Methods
+                                     - Initialization blocks
+                                     - Nested classes
+                   Important points:
+                                     - Static variables have one shared copy per class.
+                                     - Static methods can be called using the class name.
+                                     - Static methods cannot directly access non-static members.
+                                     - Static methods cannot use this or super.
+                                     - A static nested class does not require an object of the outer class.
+
+            2. final
+                   - final is a non-access modifier used to restrict modification, inheritance, or overriding.
+                   - It can be used with:
+                                     - Variables
+                                     - Methods
+                                     - Classes
+
+            3. abstract
+                   - abstract is a non-access modifier used to declare an incomplete class or method that requires implementation by a concrete child class.
+                   - It can be used with:
+                                     - Classes
+                                     - Methods
+                     Important points:
+                                     - Abstract classes cannot be instantiated directly.
+                                     - Abstract classes can contain abstract and concrete methods.
+                                     - Abstract methods do not have a method body.
+                                     - Abstract methods cannot be private, static, or final.
+                                     - A concrete child class must implement inherited abstract methods.
+
+            4. synchronized
+                   - synchronized is a non-access modifier used to control access to a shared resource by multiple threads.
+                   - It helps prevent multiple threads from executing a synchronized section using the same monitor at the same time.
+                   - It can be used with:
+                                     - Methods
+                                     - Blocks of code
+                    Important: Synchronization helps prevent race conditions when used correctly.
+
+            5. volatile
+                   - volatile is a non-access modifier used with variables to ensure that reads and writes are visible across threads.
+                            Important:
+                                     - Changes made by one thread become visible to other threads.
+                                     - It provides visibility guarantees.
+                                     - It is generally used when one thread updates a variable and other threads read it.
+
+            6. transient
+                   - transient is a non-access modifier used with instance variables to exclude them from Java's default serialization process.
+                 Important: transient is mainly used when a field should not be serialized.
