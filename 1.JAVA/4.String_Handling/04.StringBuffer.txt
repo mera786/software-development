@@ -1,0 +1,53 @@
+1. What is StringBuffer ?
+         - StringBuffer is a predefined class in Java.
+         - It belongs to the java.lang package.
+         - It is mutable, meaning we can modify its content without creating a new object for every modification.
+         - It is thread-safe because its methods are synchronized.
+         - It is generally slower than StringBuilder because of synchronization overhead.
+Example:
+         StringBuffer sb = new StringBuffer("Java");
+         sb.append(" Programming");
+         System.out.println(sb); // Java Programming
+ Note:- same methods used as stringBuilder and string methods but here in synchronized way.
+
+2. What is the meaning of Thread Safety in StringBuffer ?
+        - Thread safety means multiple threads can access a shared object without causing data inconsistency.
+        - StringBuffer methods are synchronized.
+        - Only one thread at a time can execute a synchronized method on the same StringBuffer object.
+        - Other threads must wait until the lock is released.
+        - It helps protect individual method operations from concurrent interference.
+Example:
+             class MyThread extends Thread {
+                 static StringBuffer sb = new StringBuffer();
+                 public void run() {
+                     for (int i = 1; i <= 1000; i++) {
+                         sb.append("A");
+                     }
+                 }
+             }
+             public class Main {
+                 public static void main(String[] args)throws InterruptedException {
+                     MyThread t1 = new MyThread();
+                     MyThread t2 = new MyThread();
+
+                     t1.start();
+                     t2.start();
+
+                     t1.join();
+                     t2.join();
+
+                     System.out.println(sb.length()); // 2000
+                 }
+             }
+
+3. String vs StringBuffer vs StringBuilder ?
+| Features        | String                                    | StringBuffer                         | StringBuilder                                           |
+| :-------------- | :---------------------------------------- | :----------------------------------- | :------------------------------------------------------ |
+| Nature          | Immutable                                 | Mutable                              | Mutable                                                 |
+| Modification    | Creates a new String                      | Modifies existing object             | Modifies existing object                                |
+| Thread safety   | Safe to share immutable content           | Thread-safe methods                  | Not thread-safe                                         |
+| Synchronization | Not required for immutable content        | Synchronized methods                 | Not synchronized                                        |
+| Performance     | Less efficient for repeated modifications | Comparatively slower                 | Generally faster                                        |
+| Memory          | Heap / SCP for literals                   | Heap                                 | Heap                                                    |
+| Introduced      | Java 1.0                                  | Java 1.0                             | Java 5                                                  |
+| Best use        | Fixed String content                      | Shared mutable String across threads | Frequent modifications without shared concurrent access |

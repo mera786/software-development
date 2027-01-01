@@ -1,0 +1,49 @@
+1. What is StringBuilder ?
+     - StringBuilder is a predefined class in Java.
+     - It belongs to the java.lang package.
+     - It is mutable, which means we can modify its content without creating a new object for every modification.
+     - It is not thread-safe.
+     - It is generally faster than String when performing multiple modifications.
+Example :
+       StringBuilder sb = new StringBuilder("Java");
+       sb.append(" Programming");
+       System.out.println(sb); // Java Programming
+
+2. Importants StringBuilder Methods ?
+          1. append() :
+                - The append() method adds the specified value at the end of the existing StringBuilder object.
+            Example:
+                   StringBuilder sb = new StringBuilder("Java");
+                   sb.append(" ");
+                   sb.append("Spring");
+                   sb.append(" ");
+                   sb.append("Boot");
+                   System.out.println(sb); // Java Spring Boot
+
+          2. insert() :
+                - The insert() method inserts the specified value at a given index without replacing the existing characters.
+            Example:
+                   StringBuilder sb = new StringBuilder("Jva");
+                   sb.insert(1, "a");
+                   System.out.println(sb); // Java
+
+          3.delete() :
+                - The delete() method removes characters from the specified starting index to the ending index.
+            Example:
+                   StringBuilder sb = new StringBuilder("Hello Java");
+                   sb.delete(0, 6);
+                   System.out.println(sb); // Java
+
+          4. reverse() :
+                - The reverse() method reverses the existing character sequence.
+            Example:
+                   StringBuilder sb = new StringBuilder("Java");
+                   sb.reverse();
+                   System.out.println(sb); // avaJ
+
+          5. replace() :
+                - The replace() method replaces characters within the specified range with the given String.
+            Example:
+                   StringBuilder sb = new StringBuilder("Java Programming");
+                   sb.replace(5, 16, "Developer");
+                   System.out.println(sb); // Java Developer
