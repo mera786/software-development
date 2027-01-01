@@ -1,0 +1,96 @@
+1. What is Arrays Class ?
+         - Arrays is a predefined utility class in Java used to perform various operations on arrays, such as sorting, searching, comparing, copying and filling 
+           elements.
+         - It belongs to the java.util package.
+         - It provides static methods, so we can call them directly using the class name.
+         - It works with primitive arrays as well as object arrays (depending on the method).
+
+
+2. Explain Arrays.sort() ?
+      - The sort() method sorts array elements in ascending order.
+Example:
+        int[] numbers = {50, 10, 40, 20, 30};
+        Arrays.sort(numbers);
+
+
+3. Explain Arrays.binarySearch() ?
+      - The binarySearch() method searches for a specified element in a sorted array and returns its index if found.
+Example:
+        int[] numbers = {10, 20, 30, 40, 50};
+        int index = Arrays.binarySearch(numbers, 30); // 2
+
+
+4. Explain Arrays.equals() ?
+      - The equals() method compares two arrays element by element and checks whether they contain the same elements in the same order.
+Example:
+        int[] arr1 = {10, 20, 30};
+        int[] arr2 = {10, 20, 30};
+        int[] arr3 = {30, 20, 10};
+        System.out.println(Arrays.equals(arr1, arr2)); // true
+        System.out.println(Arrays.equals(arr1, arr3)); // false
+  Important:
+         - Checks array contents, not references.
+         - Order matters.
+         - Arrays must have the same length and corresponding equal elements.
+
+
+5. Explain Arrays.deepEquals()
+      - The deepEquals() method compares two multidimensional or nested arrays by checking their elements recursively.
+Example:
+        int[][] arr1 = {
+            {10, 20},
+            {30, 40}
+        };
+        int[][] arr2 = {
+            {10, 20},
+            {30, 40}
+        };
+        System.out.println(Arrays.deepEquals(arr1, arr2));  // true
+
+
+6. Arrays.copyOf() ?
+
+
+7. Arrays.copyOfRange() ?
+
+
+8. Explain Arrays.fill() ?
+      - The fill() method assigns the same specified value to all elements of an array or to a specified range.
+Example: Filling the complete array
+        int[] numbers = new int[5];
+        Arrays.fill(numbers, 10);
+        System.out.println(Arrays.toString(numbers));  // [10, 10, 10, 10, 10]
+Example: Filling a specific range
+         int[] numbers = {1, 2, 3, 4, 5};
+         Arrays.fill(numbers, 1, 4, 100);
+         System.out.println(Arrays.toString(numbers));  // [1, 100, 100, 100, 5]
+
+
+9. Arrays.toString()
+      - The toString() method converts a one-dimensional array into a readable String representation.
+Example:
+        int[] numbers = {10, 20, 30, 40};
+        System.out.println(Arrays.toString(numbers));
+
+10. Arrays.deepToString(): 
+             int[][] numbers = {
+                 {10, 20},
+                 {30, 40}
+             };
+           System.out.println(Arrays.deepToString(numbers));  // [[10, 20], [30, 40]]
+
+
+11. Arrays.asList()
+      - The asList() method converts an array of objects into a fixed-size List backed by the original array.
+Example:
+        String[] names = {"Amit", "Rahul", "Meraz"};
+        List<String> list = Arrays.asList(names);
+   Important points:
+           1. It returns a fixed-size List.
+           2. We can update existing elements using set().
+           3. We cannot add or remove elements.
+           4. Changes to the List's existing elements are reflected in the original array, and vice versa.
+           5. It works with object arrays, not primitive arrays as individual elements.
+    How to create a modifiable ArrayList? 
+            List<String> list = new ArrayList<>(Arrays.asList(names));
+                     list.add("John");
