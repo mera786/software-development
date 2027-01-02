@@ -1,1 +1,414 @@
 1. What is Exception Handling?
+         - Exception handling is a mechanism in Java used to handle exceptions so that the program can continue its normal execution whenever possible.
+         - Java provides five main exception-handling keywords:
+                                                               1. try
+                                                               2. catch
+                                                               3. finally
+                                                               4. throw
+                                                               5. throws
+           1. try Keyword :
+                       - The try block contains code that may cause an exception.
+                       - If an exception occurs inside the try block, Java looks for a matching catch block to handle it.
+              Syntax:
+                             try {
+                                 // Code that may cause an exception
+                             }
+                       - A try block must be followed by at least one catch block or a finally block.
+           2. catch Keyword :
+                       - The catch block is used to handle an exception thrown from its associated try block.
+                       - It receives the exception object as a parameter.
+              Syntax:
+                             try {
+                                 // Risky code
+                             }
+                             catch (ExceptionType e) {
+                                 // Exception handling code
+                             }
+             Important points:
+                      - A try block can have multiple catch blocks.
+                      - Only the first matching catch block executes.
+                      - The catch parameter contains the exception object.
+                      - A catch block must immediately follow its associated try block, optionally after other catch blocks.
+           3. finally Keyword :
+                       - The finally block contains code that is generally executed whether an exception occurs or not.
+                       - It is commonly used for cleanup operations, such as closing resources.
+              Example:
+                              try {
+                                         int result = 10 / 2;
+                                         System.out.println(result);
+                                     }
+                                     catch (ArithmeticException e) {
+                                         System.out.println("Exception occurred");
+                                     }
+                                     finally {
+            System.out.println("Finally block executed");
+                                     }
+                                 }
+             Important points:
+                      - finally generally executes whether an exception occurs or not.
+                      - It is commonly used for cleanup operations.
+                      - It is optional.
+                      - It can be used with try-catch or try without catch.
+                      - It may not execute if the JVM terminates abruptly, for example, through System.exit() or a JVM crash.
+           4. throw Keyword :
+                       - The throw keyword is used to explicitly throw an exception object from a method or block of code.
+              Syntax:
+                             throw new ExceptionType("Exception message");
+             Important points:
+                      - throw is used to explicitly throw an exception.
+                      - It is followed by an exception object.
+                      - It can throw checked as well as unchecked exceptions.
+                      - After a throw statement executes, normal execution of that block stops.
+           5.throws Keyword :
+                       - The throws keyword is used in a method declaration to specify exceptions that the method may pass to its caller.
+                       - It mainly helps declare checked exceptions that the caller must handle or declare further.
+              Syntax:
+                             returnType methodName() throws ExceptionType {
+                                 // Method body
+                             }
+             Important points:
+                      - throws is written in the method declaration.
+                      - It declares exceptions that may be thrown by the method.
+                      - It does not itself handle an exception.
+                      - It can declare multiple exception types separated by commas.
+                      - A caller must handle or further declare checked exceptions.
+
+
+2. Multiple catch Blocks ?
+             - Multiple catch blocks mean using more than one catch block with a single try block to handle different types of exceptions separately.
+Example:
+        try {
+            int[] arr = {10, 20, 30};
+
+            System.out.println(arr[5]);
+
+            int result = 10 / 0;
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Invalid array index");
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Division by zero");
+        }
+        catch (Exception e) {
+            System.out.println("Some other exception occurred");
+        }
+    }
+Important points:
+               - One try block can have multiple catch blocks.
+               - Only one matching catch block executes for a given exception.
+               - Specific exception types should come before their parent exception types.
+               - The general Exception catch block should normally be placed last.
+
+
+3. Nested try-catch ?
+             - Nested try-catch means placing one try-catch block inside another try or catch block.
+             - It is useful when different sections of code need separate exception handling.
+Example:
+       try {
+
+            System.out.println("Outer try started");
+
+            try {
+                int result = 10 / 0;
+            }
+            catch (ArithmeticException e) {
+                System.out.println("Inner catch executed");
+            }
+
+            int[] arr = {10, 20};
+
+            System.out.println(arr[5]);
+
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Outer catch executed");
+        }
+    }
+   Explanation:
+               1. Outer try block starts.
+               2. Inner try block causes ArithmeticException.
+               3. Inner catch handles it.
+               4. Execution continues in the outer try block.
+               5. Invalid array index causes another exception.
+               6. Outer catch handles it.
+
+
+4. Multi-catch ?
+            - Multi-catch allows us to handle multiple exception types using a single catch block.
+            - It was introduced in Java 7.
+      Syntax:
+               try {
+                   // Risky code
+               }
+               catch (ExceptionType1 | ExceptionType2 e) {
+                   // Common handling
+               }
+    Important points:
+               - Multiple exception types can be handled in one catch block.
+               - Exception types are separated using |.
+               - The exception types must not be related by inheritance (one cannot be a subtype of another).
+               - The multi-catch parameter is implicitly final, so it cannot be reassigned.
+
+
+
+5. Difference between Multiple catch vs Multi-catch ?
+| Multiple catch                                      | Multi-catch                                          |
+| :-------------------------------------------------- | :--------------------------------------------------- |
+| Uses separate catch blocks                          | Uses one catch block                                 |
+| Each exception can have different handling          | Multiple exceptions share the same handling          |
+| Can handle related exception types in correct order | Cannot combine a parent and its child exception type |
+| Available since early Java                          | Introduced in Java 7                                 |
+
+
+6. Exception Propagation ?
+             - Exception propagation means passing an exception from one method to its calling method when the current method does not handle it.
+             - The exception moves up the call stack until a matching handler is found.
+    Example:
+               class Main {
+                   static void method1() {
+                       int result = 10 / 0;
+                   }
+                   static void method2() {
+                       method1();
+                   }
+                   static void method3() {
+                       method2();
+                   }
+                   public static void main(String[] args) {
+                       try {
+                           method3();
+                       }
+                       catch (ArithmeticException e) {
+                           System.out.println("Exception handled in main"); // Exception handled in main
+                       }
+                   }
+               }
+        Important points:
+               - Exception propagation follows the call stack.
+               - It moves from the current method to its caller.
+               - It stops when a matching catch block handles it.
+               - Unhandled exceptions eventually reach the thread's uncaught-exception handler.
+        Note: Checked exceptions must be caught or declared when they cross method boundaries. Unchecked exceptions do not have this compiler requirement.
+
+
+7. Rethrowing Exceptions ?
+            - Rethrowing an exception means catching an exception and throwing the same exception again so that another method or caller can handle it.
+            - It is useful when a method needs to perform some action before passing the exception to its caller.
+    Example:
+               class Main {
+                   static void calculate() {
+                       try {
+                           int result = 10 / 0;
+                       }
+                       catch (ArithmeticException e) {
+                           System.out.println("Logging exception...");
+                           throw e;
+                       }
+                   }
+                   public static void main(String[] args) {
+                       try {
+                           calculate();
+                       }
+                       catch (ArithmeticException e) {
+                           System.out.println("Exception handled in main");
+                       }
+                   }
+               }
+       output: 
+               Logging exception...
+               Exception handled in main
+       Explanation:
+               1. Exception occurs inside calculate().
+               2. Its catch block receives the exception.
+               3. A logging message is printed.
+               4. throw e throws the same exception again.
+               5. The caller (main()) handles it.
+            Important: Rethrowing does not create a new exception object in this example. It throws the same caught object again.
+
+
+
+8. Custom Exceptions ?
+          - Custom exceptions are user-defined exception classes created by programmers to represent application-specific problems.
+          - We can create custom exceptions by extending:
+                             - Exception – for a checked custom exception.
+                             - RuntimeException – for an unchecked custom exception.
+         1. Example: Checked Custom Exception
+               class InvalidAgeException extends Exception {
+                   InvalidAgeException(String message) {
+                       super(message);
+                   }
+               }
+               class Main {
+                   static void checkAge(int age) throws InvalidAgeException {
+                       if (age < 18) {
+                           throw new InvalidAgeException("Age must be 18 or above");
+                       }
+                       System.out.println("Eligible to vote");
+                   }
+                   public static void main(String[] args) {
+                       try {
+                           checkAge(15);
+                       }
+                       catch (InvalidAgeException e) {
+                           System.out.println(e.getMessage());
+                       }
+                   }
+               }
+       Explanation:
+               - InvalidAgeException is our custom exception.
+               - It extends Exception, so it is checked.
+               - super(message) passes the message to the parent Exception constructor.
+               - throw explicitly throws the custom exception.
+               - throws declares that the method may throw it.
+
+     2. Example: Unchecked Custom Exception :
+               class InvalidAmountException extends RuntimeException {
+                   InvalidAmountException(String message) {
+                       super(message);
+                   }
+               }
+        Here, InvalidAmountException is unchecked because it extends RuntimeException.
+   When do we use custom exceptions?
+                           - Invalid age.
+                           - Insufficient bank balance.
+                           - Invalid account details.
+                           - Product out of stock.
+                           - Invalid business rules.
+
+
+
+9. Chained Exceptions ?
+             - Chained exceptions mean connecting one exception with another exception to preserve the original cause of a problem.
+             - It is useful when one exception occurs because of another underlying exception.
+         Example:
+               class Main {
+                   static void process() {
+                       try {
+                           int result = 10 / 0;
+                       }
+                       catch (ArithmeticException e) {
+                           throw new RuntimeException("Calculation failed", e);
+                       }
+                   }
+                   public static void main(String[] args) {
+                       try {
+                           process();
+                       }
+                       catch (RuntimeException e) {
+                           System.out.println(e.getMessage());
+                           System.out.println("Original cause: " + e.getCause());
+                       }
+                   }
+               }
+         output:
+               Calculation failed
+               Original cause: java.lang.ArithmeticException: / by zero
+        Explanation:
+               - ArithmeticException occurs first.
+               - We wrap it inside a new RuntimeException.
+               - The original exception is passed as the second constructor argument.
+               - getCause() retrieves the original exception.
+        Important points:
+               - Chained exceptions preserve the original cause.
+               - They help in debugging.
+               - getCause() is used to retrieve the underlying exception.
+               - Commonly used when converting low-level exceptions into application-specific exceptions.
+
+
+
+10. try-with-resources ?
+             - Try-with-resources is a feature introduced in Java 7 that automatically closes resources after the try block finishes.
+             - It is mainly used with resources that implement AutoCloseable (including Closeable).
+       Examples:
+               - FileReader
+               - BufferedReader
+               - FileInputStream
+               - Database resources such as JDBC connections and statements
+       Example:
+               import java.io.BufferedReader;
+               import java.io.FileReader;
+               import java.io.IOException;
+               class Main {
+                   public static void main(String[] args) {
+                       try (BufferedReader br =
+                                    new BufferedReader(new FileReader("test.txt"))) {
+                           System.out.println(br.readLine());
+                       }
+                       catch (IOException e) {
+                           System.out.println("File operation failed");
+                       }
+                   }
+               }
+      Explanation:
+               - BufferedReader is created inside the try parentheses.
+               - We read data from the file.
+               - When the try block finishes, Java automatically closes the resource.
+               - We do not need to call br.close() manually.
+      Important points:
+               - Introduced in Java 7.
+               - Resources must implement AutoCloseable.
+               - Resources are automatically closed when the try block exits, normally or exceptionally.
+               - Multiple resources can be declared in one try-with-resources statement.
+               - Resources are closed in reverse order of declaration.
+     Example with multiple resources:
+               try (
+                   FileReader fr = new FileReader("test.txt");
+                   BufferedReader br = new BufferedReader(fr)
+               ) {
+                   System.out.println(br.readLine());
+               }
+               catch (IOException e) {
+                   System.out.println(e.getMessage());
+               }
+               Here, br is closed first, followed by fr.
+
+
+
+11. Suppressed Exceptions ?
+            - Suppressed exceptions are exceptions that occur while another exception is already being thrown, usually during resource closing in a try-with-resources 
+              statement.
+               The original exception remains the primary exception, while the exception occurring during resource closing is attached as a suppressed exception.
+    Example:
+               class MyResource implements AutoCloseable {
+                   public void use() throws Exception {
+                       throw new Exception("Exception while using resource");
+                   }
+                   @Override
+                   public void close() throws Exception {
+                       throw new Exception("Exception while closing resource");
+                   }
+               }
+               class Main {
+                   public static void main(String[] args) {
+                       try (MyResource resource = new MyResource()) {
+                           resource.use();
+                       }
+                       catch (Exception e) {
+                           System.out.println("Main exception: " + e.getMessage());
+                           for (Throwable t : e.getSuppressed()) {
+                               System.out.println("Suppressed: " + t.getMessage());
+                           }
+                       }
+                   }
+               }
+       output:
+               Main exception: Exception while using resource
+               Suppressed: Exception while closing resource
+       Explanation:
+               1. resource.use() throws the main exception.
+               2. Java attempts to close the resource automatically.
+               3. close() throws another exception.
+               4. Java preserves the original exception.
+               5. The closing exception is attached as a suppressed exception.
+               6. getSuppressed() retrieves suppressed exceptions.
+       Important points:
+               - Suppressed exceptions are commonly associated with try-with-resources.
+               - The original exception remains the primary exception.
+               - getSuppressed() returns an array of suppressed exceptions.
+               - Suppressed exceptions help preserve multiple failure details instead of losing the original problem.
+
+
+
+
+
