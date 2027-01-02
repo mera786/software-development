@@ -1,0 +1,129 @@
+1. What is Type Conversion?
+          - Type conversion means converting a value from one data type into another data type.
+          - In Java, type conversion can happen between primitive types, wrapper classes, and String.
+Example:
+        int a = 10;
+        double b = a; // int to double
+        System.out.println(b);
+
+
+2. Primitive to Primitive Conversion ?
+         - Primitive to primitive conversion means converting one primitive data type into another primitive data type.
+         - There are two types:
+                 A. Widening Type Casting (Implicit) :
+                           - Widening means converting a smaller-range primitive type into a larger-range primitive type.
+                           - It happens automatically by the compiler.
+                       Example:
+                              int a = 100;
+                              double b = a;
+                              System.out.println(b); // 100.0
+                       Widening conversion order:
+                                         - byte → short → int → long → float → double.
+                                         - char can also be widened to int, long, float, and double.
+                       Important points:
+                                    - Automatic conversion.
+                                    - No explicit casting required.
+                                    - Generally avoids loss of range, but conversion to floating-point types may lose precision.
+                 B. Narrowing Type Casting (Explicit) :
+                           - Narrowing means converting a larger-range primitive type into a smaller-range primitive type.
+                           - It requires explicit casting.
+                       Example:
+                              double a = 100.75;
+                              int b = (int) a;
+                              System.out.println(b); // 100
+                       Important points:
+                                    - Explicit casting is required.
+                                    - Data or precision may be lost.
+                                    - The converted value may be different from the original value.
+
+
+3. Primitive to Wrapper Conversion ?
+         - Primitive to wrapper conversion means converting a primitive value into its corresponding wrapper class object.
+         - It can happen in two ways.
+                 A. Using Autoboxing
+                           - Autoboxing automatically converts a primitive value into its corresponding wrapper object.
+                       Example:
+                              int a = 100;
+                              Integer b = a;
+                              System.out.println(b); // 100
+                        Internally, the compiler performs something similar to: Integer b = Integer.valueOf(a);
+                 B. Using valueOf() :
+                           - We can explicitly convert a primitive value into its corresponding wrapper object using valueOf().
+                       Example:
+                              int a = 100;
+                              Integer b = Integer.valueOf(a);
+                              System.out.println(b); // 100
+
+
+4. Wrapper to Primitive Conversion ?
+         - Wrapper to primitive conversion means converting a wrapper object into its corresponding primitive value.
+         - It can happen in two ways.
+                 A. Using Unboxing :
+                           - Unboxing automatically converts a wrapper object into its corresponding primitive value.
+                       Example:
+                              Integer a = 100;
+                              int b = a;
+                              System.out.println(b); // 100
+                           Internally, the compiler performs something similar to: int b = a.intValue();
+                 B. Using xxxValue() Methods :
+                           - Wrapper classes provide methods to convert wrapper objects into primitive values.
+                       Example:
+                              Integer a = 100;
+                              int b = a.intValue();
+                              System.out.println(b); //100
+                            Note: Character and Boolean provide charValue() and booleanValue() respectively.
+
+
+
+5. String to Primitive Conversion
+         - String to primitive conversion means converting a String value into its corresponding primitive data type.
+         - Java provides static parseXXX() methods in wrapper classes for this purpose.
+     Example:
+          String str = "100";
+          int num = Integer.parseInt(str);
+          System.out.println(num); // 100
+   Important points:
+             - parseXXX() methods are static methods.
+             - They return primitive values.
+             - Invalid numeric String values cause NumberFormatException.
+             - Boolean.parseBoolean() returns true only when the String equals "true" ignoring case; other values return false.
+
+
+6. Primitive to String Conversion
+         - Primitive to String conversion means converting a primitive value into a String object.
+         - There are two commonly used ways.
+                 A. Using String.valueOf() :
+                       Example:
+                              int a = 100;
+                              String str = String.valueOf(a);
+                              System.out.println(str); // 100
+                 B. Using Wrapper toString() :
+                       Example:
+                              int a = 100;
+                              String str = Integer.toString(a);
+                              System.out.println(str); // 100
+
+
+
+7. parseXXX() Methods
+         - parseXXX() methods are static methods of wrapper classes that convert a String into the corresponding primitive data type.
+       Example:
+           String str = "500";
+           int a = Integer.parseInt(str); // 500
+  Important points
+           - Used for String to primitive conversion.
+           - Returns primitive values.
+           - Available in numeric wrapper classes and Boolean.
+           - Character does not provide a parseChar() method.
+
+
+
+8. valueOf() Methods
+         - valueOf() methods are static methods provided by wrapper classes that convert a primitive value or a suitable String into the corresponding wrapper object.
+     Example 1: Primitive to Wrapper :
+                              int a = 100;
+                              Integer b = Integer.valueOf(a);
+     Example 2: String to Wrapper :
+                              String str = "100";
+                              Integer b = Integer.valueOf(str);
+

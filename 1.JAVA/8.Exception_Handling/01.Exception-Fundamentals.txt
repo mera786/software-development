@@ -1,0 +1,102 @@
+
+1. Heirarcy Of Exception ?
+
+Throwable
+      ├── Error
+      │    ├── VirtualMachineError
+      │          ├── OutOfMemoryError
+      │          └── StackOverflowError
+      │    
+      └── Exception
+           ├── Checked Exceptions
+           │    ├── IOException
+           │    │     ├── FileNotFoundException
+           │    │     └── EOFException
+           │    ├── SQLException
+           │    ├── ClassNotFoundException
+           │    └── InterruptedException
+           │
+           └── RuntimeException (Unchecked)
+                ├── ArithmeticException
+                ├── NullPointerException
+                ├── ArrayIndexOutOfBoundsException
+                ├── StringIndexOutOfBoundsException
+                ├── ClassCastException
+                ├── NumberFormatException
+                └── IllegalArgumentException
+
+
+2. What is an Exception?
+        - An exception is an unwanted or unexpected event that occurs during program execution and disturbs the normal flow of the program.
+        - When an exception occurs, Java creates an exception object containing information about the problem.
+Example:
+        int a = 10;
+        int b = 0;
+        int result = a / b;   // Exception in thread "main" java.lang.ArithmeticException: / by zero
+ Why do we need exception handling?
+                1. To prevent abnormal program termination where recovery is possible.
+                2. To maintain the normal flow of the program.
+                3. To handle unexpected situations.
+                4. To provide meaningful error messages.
+                5. To separate error-handling code from normal business logic.
+
+
+
+3. Exception vs Error ?
+         - Both Exception and Error are subclasses of the Throwable class.
+         - But they represent different types of problems.
+                  Exception :
+                         - An exception represents a problem that an application may be able to handle during program execution.
+                  Error :
+                         - An error represents a serious problem that generally occurs due to JVM or system-level failures and is usually not intended to be handled 
+                           by application code.
+
+
+4. What is Throwable Class ?
+          - Throwable is the root class of Java's exception and error hierarchy.
+          - It provides the basic mechanism for throwing and catching exceptions and errors.
+       Important: Throwable is the superclass of both Exception and Error.
+Important methods of Throwable :
+| Method            | Purpose                                  |
+| :---------------- | :--------------------------------------- |
+| getMessage()      | Returns the detail message               |
+| toString()        | Returns exception class name and message |
+| printStackTrace() | Prints exception details and call stack  |
+| getCause()        | Returns the underlying cause             |
+| initCause()       | Sets the cause of an exception           |
+
+
+
+5. Checked Exceptions ?
+          - Checked exceptions are exceptions that the Java compiler checks at compile time.
+          - The programmer must either:
+                       1. Handle them using try-catch, or
+                       2. Declare them using the throws keyword.
+          - Otherwise, the program will not compile.
+ Example:
+        try {
+            FileReader file = new FileReader("test.txt");
+
+            System.out.println("File opened");
+
+            file.close();
+        }
+        catch (IOException e) {
+            System.out.println("File operation failed");
+        }
+     }
+  Here, FileReader may throw FileNotFoundException, and close() may throw IOException.Both are checked exceptions.
+
+
+6. Unchecked Exceptions ?
+          - Unchecked exceptions are exceptions that the Java compiler does not require us to handle or declare.
+          - They can occur during program execution.
+          - They are mainly represented by:
+                      - RuntimeException and its subclasses.
+                      - Error and its subclasses.
+          - The compiler does not force us to handle this exception.
+
+
+
+
+
