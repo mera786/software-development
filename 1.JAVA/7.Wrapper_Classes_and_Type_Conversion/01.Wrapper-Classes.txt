@@ -1,0 +1,146 @@
+1. What are Wrapper Classes?
+         - Wrapper classes are predefined classes in Java that convert primitive data types into objects.
+         - Java provides one wrapper class for each of its 8 primitive data types.
+For example:
+         - int → Integer
+         - char → Character
+         - double → Double
+     Note: Wrapper classes belong to the java.lang package, so we don't need to import them separately.
+Why do we need Wrapper Classes?
+           1. To use primitive values as objects.
+                     Example:
+                              int a = 10;
+                              Integer obj = Integer.valueOf(a);
+           2. To work with Java Collections like ArrayList.
+                     Example:
+                              ArrayList<Integer> list = new ArrayList<>();
+                              list.add(10);
+           3. To convert String values into primitive values.
+                     Example:
+                              String s = "100";
+                              int num = Integer.parseInt(s);
+           4. To use utility methods provided by wrapper classes.
+                     Example:
+                              int max = Integer.max(10, 20);
+           5. To represent the absence of a value using null (primitive types cannot store null).
+                     Example:
+                              Integer age = null;
+
+
+2. Types of Wrapper Classes ?
+            - Java provides 8 wrapper classes for 8 primitive data types.
+                        1. Byte :
+                            byte a = 10;
+                            Byte b = Byte.valueOf(a);
+                        2. Short :
+                            short a = 100;
+                            Short b = Short.valueOf(a);
+                        3. Integer :
+                            int a = 100;
+                            Integer b = Integer.valueOf(a);
+                        4. Long :
+                            long a = 1000L;
+                            Long b = Long.valueOf(a);
+                        5. Float :
+                            float a = 10.5f;
+                            Float b = Float.valueOf(a);
+                        6. Double :
+                            double a = 20.5;
+                            Double b = Double.valueOf(a);
+                        7. Character :
+                            char a = 'A';
+                            Character b = Character.valueOf(a);
+                        8. Boolean :
+                            boolean a = true;
+                            Boolean b = Boolean.valueOf(a);
+       Important: Wrapper classes are immutable. Once a wrapper object is created, its represented value cannot be changed.
+
+
+3. Difference b/w Primitive vs Wrapper Classes ?
+| Primitive Types                                   | Wrapper Classes                           |
+| :------------------------------------------------ | :---------------------------------------- |
+| Store primitive values directly                   | Objects that represent primitive values   |
+| Not objects                                       | Objects                                   |
+| Cannot store null                                 | Can store null                            |
+| Have no methods                                   | Provide utility methods                   |
+| Generally more memory-efficient                   | Generally use more memory                 |
+| Cannot be used directly as generic type arguments | Can be used as generic type arguments     |
+| Example: int a = 10;                              | Example: Integer a = 10;                  |
+
+
+
+4. What is Autoboxing ?
+          - Autoboxing is the automatic conversion of a primitive value into its corresponding wrapper class object by the Java compiler.
+Example:
+       int a = 10;
+       Integer b = a; // Autoboxing
+       Note: Internally, the compiler performs a conversion similar to: Integer b = Integer.valueOf(a);
+
+
+5. What is Unboxing
+          - Unboxing is the automatic conversion of a wrapper class object into its corresponding primitive value by the Java compiler.
+Example:
+       Integer a = 100;
+       int b = a; // Unboxing
+       Note: Internally, the compiler performs a conversion similar to: int b = a.intValue();
+Important: Unboxing a null wrapper reference causes NullPointerException.
+
+
+6. What is valueOf() ?
+          - valueOf() is a static method provided by wrapper classes that returns a wrapper object representing the given value.
+          - It can accept primitive values or suitable String values.
+Example 1: Primitive to Wrapper
+              Integer a = Integer.valueOf(100);
+Example 2: String to Wrapper
+              Integer a = Integer.valueOf("100");
+
+
+7. What is parseInt() ?
+          - parseInt() is a static method of the Integer class that converts a numeric String into a primitive int value.
+Example:
+       String str = "100";
+       int num = Integer.parseInt(str);
+Important points:
+         - parseInt() belongs to the Integer class.
+         - It returns primitive int, not an Integer object.
+         - It throws NumberFormatException if the String is not a valid integer.
+
+
+8. What is toString() ?
+            - toString() converts a value into its String representation.
+            - Wrapper classes provide toString() methods.
+Example 1: Instance toString() :
+                        Integer a = 100;
+                        String str = a.toString();
+Example 2: Static toString()
+                        int a = 100;
+                        String str = Integer.toString(a);
+Example 3: Using String.valueOf()
+                        int a = 100;
+                        String str = String.valueOf(a);
+         Important: All three examples produce a String, but they use different methods.
+
+
+9. What is compareTo() ?
+            - compareTo() is an instance method provided by wrapper classes to compare two wrapper objects of the same type.
+            - It returns an integer based on the comparison.
+Example:
+       Integer a = 100;
+       Integer b = 200;
+       System.out.println(a.compareTo(b));
+Return values :
+          | Result         | Meaning                |
+          | :------------- | :--------------------- |
+          | Negative value | First value is smaller |
+          | Zero (0)       | Both values are equal  |
+          | Positive value | First value is greater |
+        Example :
+              Integer a = 200;
+              Integer b = 100;
+              Integer c = 200;
+              System.out.println(a.compareTo(b));
+              System.out.println(a.compareTo(c));
+              System.out.println(b.compareTo(a));
+
+
+

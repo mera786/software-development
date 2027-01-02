@@ -1,0 +1,330 @@
+1. What is a Method?
+       - A method is a block of code that performs a specific task. We use methods to make code reusable, organized, and easier to maintain.
+
+
+1.1 Types of methods in Java?
+        - Predefined methods (like System.out.println())
+        - User-defined methods (methods we create in our class)
+        - Static methods (declared with static, belong to class)
+        - Instance methods (belong to object)
+        - Abstract methods (declared in abstract class/interface, no body)
+        - Final methods (cannot be overridden)
+        - Synchronized methods (used in multithreading)
+
+
+
+2. What is Method Declaration ?
+        - Method declaration means defining the method's name, return type, parameters, and access modifier (if any).
+Syntax:
+     accessModifier returnType methodName(parameters);
+
+
+
+3. What is Method Definition
+         - Method definition means providing the actual implementation (body) of a method.
+Example:
+       public int add(int a, int b) {
+             return a + b;
+       }
+Here:
+      - public – access modifier
+      - int – return type
+      - add – method name
+      - int a, int b – parameters
+      - return a + b – method implementation
+Important: In Java, a method declaration with a body is commonly called a method definition. For an abstract method or an interface abstract method, only the 
+           declaration is provided, without a body.
+
+
+
+4. What is Method Calling
+         - Method calling means executing a method by using its name and providing the required arguments.
+Example:
+               Calculator c = new Calculator();
+                c.add(); // Method calling
+
+
+
+5. Difference between 'return' and 'return value' ?
+Return : 
+ - It should be used only inside a void method. 
+ - It is optional to use 
+ - It returns control back to method calling statement. 
+ - It can be used inside main method because main method is void. 
+Return Value: 
+ - It should be used except void method. 
+ - It is mandatory to use. 
+ - It returns both value and control to method calling statement.
+
+
+
+6. Explain Difference Between PARAMETERS & ARGUMENTS?
+PARAMETERS :
+  - Parameters are like placeholders/variables defined inside the method definition.
+  - They tell the method what kind of values it needs when someone calls it.
+  - Think of parameters as empty boxes waiting to be filled.
+  - eg  :        class Test {
+                 // here 'int a' and 'int b' are PARAMETERS
+                 void add(int a, int b) {
+                  System.out.println(a + b);
+                   }}
+ARGUMENTS :
+   - Arguments are the actual values you pass when calling the method.
+   - They fill the parameters (boxes) with real data.
+   - Think of arguments as the real items you put inside the boxes.
+   - eg  :        public static void main(String[] args) {
+                        Test t = new Test();
+                        // here 5 and 10 are ARGUMENTS
+                         t.add(5, 10);  
+                      }
+
+
+
+7. What is Static Methods
+        - Static methods are methods that belong to the class rather than individual objects.
+        - They are declared using the static keyword.
+Example:
+    static void add() {
+        System.out.println(10 + 20);
+    }
+Important points:
+       - Static methods belong to the class.
+       - They can be called using the class name.
+       - Object creation is not required to call them.
+       - They can directly access static members.
+       - They cannot directly access instance variables or instance methods.
+       - They cannot use this or super.
+   Real-world example: Math.max(10, 20) is a static method call.
+
+
+8. What is Instance Methods
+         - Instance methods are methods that belong to an object of a class.
+         - They are declared without the static keyword.
+Example:
+    void study() {
+        System.out.println("Student is studying");
+    }
+Important points:
+      - Instance methods belong to objects.
+      - Normally, they are called using an object reference.
+      - They can directly access both instance and static members.
+      - They can use this and super where applicable.
+      - They support method overriding.
+
+
+9. Recursive Methods
+      - Recursion means a method calling itself to solve a problem.
+      - A recursive method must have a base condition to stop repeated method calls.
+Example: Factorial
+    static int fact(int n) {
+
+        if (n == 1) {
+            return 1; // Base condition
+        }
+
+        return n * fact(n - 1);
+    }
+Usage : System.out.println(fact(5));
+Important points:
+       - A recursive method calls itself.
+       - A base condition is required to stop recursion.
+       - Each recursive call creates a new stack frame.
+       - Without a proper stopping condition, it may cause StackOverflowError.
+
+
+10. What is Varargs (Variable Arguments)
+          - Varargs allow a method to accept a variable number of arguments of the same declared type.
+          - They are represented using three dots (...).
+Syntax:
+     returnType methodName(dataType... variableName)
+Example :
+    static int add(int... numbers) {
+
+        int sum = 0;
+
+        for (int n : numbers) {
+            sum += n;
+        }
+
+        return sum;
+    }
+Usage :
+        System.out.println(add(10, 20));
+        System.out.println(add(10, 20, 30));
+        System.out.println(add(10, 20, 30, 40));
+Important points:
+     - A method can have only one varargs parameter.
+     - Varargs must be the last parameter.
+     - Internally, varargs are handled as an array.
+     - We can pass zero or more arguments.
+Example with normal parameter and varargs:
+                     static void display(String name, int... marks) {
+                            System.out.println(name);
+                     }
+
+
+11. Difference Between PASS-BY-VALUE and PASS-BY-REFERENCE?
+PASS-BY-VALUE :
+  - A copy of the actual value is passed to the method.
+  - Changes made inside the method do not affect the original value.
+  - Think: Photocopy of a document → if you write on the copy, the original is safe.
+  - Example: 
+public class Main {
+    public static void main(String[] args) {
+        int x = 5;
+        changeValue(x);
+        System.out.println(x);  // Output: 5 (not changed)
+    }
+    static void changeValue(int num) {
+        num = num + 10;   // change applied to the copy
+    }}
+PASS-BY-REFERENCE :
+   - The reference (address) of the variable is passed.
+   - Changes made inside the method affect the original object.
+   - Think: Giving someone your notebook to write in → whatever they write in it, is still in your notebook.
+   - Example :
+public static void main(String[] args) {
+        int[] nums = {1, 2, 3};
+        changeArray(nums);
+        System.out.println(nums[0]);  // Output: 99 (changed)
+    } 
+  static void changeArray(int[] arr) {
+        arr[0] = 99;  // change applied to original array
+    }}
+Note:- Java is strictly Pass by Value :
+                    a. For primitives (int, double, char, etc.) → value itself is copied.
+                    b. For objects/arrays → the reference (address) value is copied, so both point to the same object. That’s why it looks like pass by reference, 
+                                            but technically it is still pass by value (value of the reference).
+
+
+12. Explain Java Argument Passing Mechanism ?
+          - Java always follows pass by value, for both primitive types and reference types.
+Case 1: Passing Primitive Values
+            - A copy of the primitive value is passed.
+                                static void change(int x) {
+                                         x = 100;
+                                 }
+               Note: Changing x does not change the original variable.
+Case 2: Passing Object References
+              - A copy of the reference value is passed.
+                                    static void change(Student s) {
+                                              s.marks = 90;
+                                    }
+                      Note: Changing the object's field through s affects the same object.
+Case 3: Reassigning the Reference
+             - Reassigning the method parameter does not change the caller's reference variable.
+                                       class Student {
+                                           int marks;
+                                           Student(int marks) {
+                                               this.marks = marks;
+                                           }
+                                       }
+                                       class Main {
+                                           static void change(Student s) {
+                                               s = new Student(100);
+                                           }
+                                           public static void main(String[] args) {
+                                               Student obj = new Student(50);
+                                               change(obj);
+                                               System.out.println(obj.marks); // 50
+                                           }
+                                       }
+                   Why?
+                        - obj holds a reference to the first Student object.
+                        - A copy of that reference is passed to s.
+                        - s is reassigned to a new object.
+                        - obj still refers to the original object.
+Most important interview point:
+                        - Java is always pass by value. For objects, the copied value is the reference, not the object itself.
+
+
+13. What is Method Hiding
+           - Method hiding occurs when a child class declares a static method with the same signature as a static method in its parent class.
+           - It is not method overriding.
+Example:
+            class Parent {
+                static void display() {
+                    System.out.println("Parent static method");
+                }
+            }
+            class Child extends Parent {
+                static void display() {
+                    System.out.println("Child static method");
+                }
+            }
+            class Main {
+                public static void main(String[] args) {
+                    Parent p = new Child();
+                    p.display(); // Parent static method
+                    Child c = new Child();
+                    c.display(); // Child static method
+                }
+            }
+Explanation:
+            - Static methods are resolved using the reference type at compile time.
+            - p is a Parent reference, so the Parent method is called.
+            - c is a Child reference, so the Child method is called.
+
+
+14. Difference b/w Method Overriding vs Method Hiding ?
+| Method Overriding                            | Method Hiding                         |
+| :------------------------------------------- | :------------------------------------ |
+| Applies to instance methods                  | Applies to static methods             |
+| Runtime binding                              | Compile-time binding                  |
+| Actual object type determines implementation | Reference type determines method      |
+| Supports runtime polymorphism                | Does not support runtime polymorphism |
+
+
+
+15. What is Private Methods ?
+           - Private methods are methods declared using the private access modifier.
+           - They can be accessed only inside the class in which they are declared.
+Important points:
+           - Private methods cannot be directly accessed outside their declaring class.
+           - They are not inherited by child classes.
+           - They cannot be overridden.
+           - They can be called by other methods within the same class.
+           - They are commonly used for internal helper operations.
+
+
+
+16. What is Default Methods in Interfaces ?
+              - Default methods are methods in an interface that have an implementation (body) and are declared using the default keyword.
+              - They were introduced in Java 8.
+              - They allow interfaces to provide new methods without forcing every existing implementing class to implement those methods.
+Important points:
+              - Declared using the default keyword.
+              - Must have a method body.
+              - Can be inherited by implementing classes.
+              - An implementing class can override a default method.
+              - Default methods are implicitly public.
+              - They are instance methods, not static methods.
+
+
+17. What is Static Methods in Interfaces ?
+              - Static methods in interfaces are methods declared using the static keyword and defined with a method body.
+              - They were introduced in Java 8.
+              - They belong to the interface itself and are called using the interface name.
+Example :
+                   interface Calculator {
+                       static int add(int a, int b) {
+                           return a + b;
+                       }
+                   }
+                   class Main {
+                       public static void main(String[] args) {
+                           int result = Calculator.add(10, 20);
+                           System.out.println(result);
+                       }
+                   }
+Important points:
+              - Static methods belong to the interface.
+              - They are called using the interface name.
+              - They are not inherited by implementing classes.
+              - They cannot be overridden.
+              - They must have a method body.
+              - They are implicitly public.
+
+
+
+
